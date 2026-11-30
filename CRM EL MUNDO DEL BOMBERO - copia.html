@@ -742,9 +742,10 @@
             border: 1px solid #e2e8f0;
         }
 
-        .cat-deportiva { background-color: #fff5f2; color: #F3542C; border-color: #fed7aa; }
-        .cat-egresados { background-color: #f3e8ff; color: #7e22ce; border-color: #d8b4fe; }
-        .cat-urbana    { background-color: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+        .cat-bombero      { background-color: #fff5f2; color: #F3542C; border-color: #fed7aa; }
+        .cat-empresas     { background-color: #f3e8ff; color: #7e22ce; border-color: #d8b4fe; }
+        .cat-nacionales   { background-color: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+        .cat-provinciales { background-color: #fefce8; color: #a16207; border-color: #fde047; }
         .cat-tercerizados { background-color: #fff7ed; color: #c2410c; border-color: #fdba74; }
 
         .actions-cell {
@@ -1886,9 +1887,10 @@
                         <div class="form-group">
                             <label for="bLine" class="form-label">Línea *</label>
                             <select id="bLine" class="form-control">
-                                <option value="DEPORTIVO">DEPORTIVO</option>
-                                <option value="EGRESADOS">EGRESADOS</option>
-                                <option value="URBANO">URBANO</option>
+                                <option value="BOMBERO">BOMBERO</option>
+                                <option value="EMPRESAS">EMPRESAS</option>
+                                <option value="ORG. NACIONALES">ORG. NACIONALES</option>
+                                <option value="ORG. PROVINCIALES">ORG. PROVINCIALES</option>
                                 <option value="TERCERIZADOS">TERCERIZADOS</option>
                             </select>
                         </div>
@@ -2075,7 +2077,7 @@
                         </tr>
                         <tr>
                             <td class="budget-client-label">Línea</td>
-                            <td id="viewBLine" class="budget-client-val" colspan="3" style="font-weight: 800;">DEPORTIVO</td>
+                            <td id="viewBLine" class="budget-client-val" colspan="3" style="font-weight: 800;">BOMBERO</td>
                         </tr>
                     </table>
 
@@ -2785,9 +2787,10 @@
                             <label for="productCategory" class="form-label">Línea de Producto *</label>
                             <select id="productCategory" class="form-control">
                                 <option value="" disabled selected>Seleccionar línea...</option>
-                                <option value="Deportiva">⚽ Indumentaria Deportiva (Clubes/Instituciones)</option>
-                                <option value="Egresados">🎓 Egresados</option>
-                                <option value="Urbana">👕 Indumentaria Urbana</option>
+                                <option value="Bombero">🚒 Bombero</option>
+                                <option value="Empresas">🏢 Empresas</option>
+                                <option value="Org. Nacionales">🏛️ Org. Nacionales</option>
+                                <option value="Org. Provinciales">📍 Org. Provinciales</option>
                                 <option value="Tercerizados">🤝 Productos Tercerizados (Para Cotizar)</option>
                             </select>
                         </div>
@@ -2834,9 +2837,10 @@
                     <label for="dbCategoryFilter" style="font-size: 0.85rem; font-weight: 700; color: var(--text-secondary);">Filtrar por Línea:</label>
                     <select id="dbCategoryFilter" class="form-control" style="width: auto; min-width: 220px; font-weight: 600;">
                         <option value="TODAS">📋 Todas las Líneas</option>
-                        <option value="Deportiva">⚽ Línea Deportiva</option>
-                        <option value="Egresados">🎓 Línea Egresados</option>
-                        <option value="Urbana">👕 Línea Urbana</option>
+                        <option value="Bombero">🚒 Bombero</option>
+                        <option value="Empresas">🏢 Empresas</option>
+                        <option value="Org. Nacionales">🏛️ Org. Nacionales</option>
+                        <option value="Org. Provinciales">📍 Org. Provinciales</option>
                         <option value="Tercerizados">🤝 Productos Tercerizados</option>
                     </select>
                 </div>
@@ -2936,9 +2940,10 @@
                     <div class="form-group">
                         <label for="crmCategory" class="form-label">Línea de Interés *</label>
                         <select id="crmCategory" class="form-control">
-                            <option value="Deportiva">⚽ Indumentaria Deportiva (Clubes)</option>
-                            <option value="Egresados">🎓 Egresados</option>
-                            <option value="Urbana">👕 Indumentaria Urbana</option>
+                            <option value="Bombero">🚒 Bombero</option>
+                            <option value="Empresas">🏢 Empresas</option>
+                            <option value="Org. Nacionales">🏛️ Org. Nacionales</option>
+                            <option value="Org. Provinciales">📍 Org. Provinciales</option>
                             <option value="Tercerizados">🤝 Productos Tercerizados</option>
                         </select>
                     </div>
@@ -3024,9 +3029,10 @@
                     <label for="filterCategorySelect" class="form-label" style="font-size: 0.8rem;">Filtrar por Línea</label>
                     <select id="filterCategorySelect" class="form-control" style="padding: 6px 10px; font-size: 0.85rem;">
                         <option value="TODAS">Todas las Líneas</option>
-                        <option value="Deportiva">Indumentaria Deportiva</option>
-                        <option value="Egresados">Egresados</option>
-                        <option value="Urbana">Indumentaria Urbana</option>
+                        <option value="Bombero">Bombero</option>
+                        <option value="Empresas">Empresas</option>
+                        <option value="Org. Nacionales">Org. Nacionales</option>
+                        <option value="Org. Provinciales">Org. Provinciales</option>
                         <option value="Tercerizados">🤝 Productos Tercerizados</option>
                     </select>
                 </div>
@@ -3188,9 +3194,10 @@
                     </label>
                     <select id="stockCategoryFilterSelect" class="form-control" style="padding: 8px 12px; font-size: 0.9rem;">
                         <option value="TODAS">Todas las Categorías</option>
-                        <option value="Deportiva">⚽ Deportiva</option>
-                        <option value="Egresados">🎓 Egresados</option>
-                        <option value="Urbana">👕 Urbana</option>
+                        <option value="Bombero">🚒 Bombero</option>
+                        <option value="Empresas">🏢 Empresas</option>
+                        <option value="Org. Nacionales">🏛️ Org. Nacionales</option>
+                        <option value="Org. Provinciales">📍 Org. Provinciales</option>
                         <option value="Tercerizados">🤝 Productos Tercerizados</option>
                         <option value="Sin categoría">Sin Categoría</option>
                     </select>
@@ -3303,9 +3310,10 @@
                         <div class="form-group" style="margin-bottom: 0;">
                             <label for="clientDbCategory" class="form-label">Rubro / Línea Principal</label>
                             <select id="clientDbCategory" class="form-control">
-                                <option value="Deportiva">⚽ Línea Deportiva (Clubes / Equipos)</option>
-                                <option value="Egresados">🎓 Línea Egresados (Colegios / Promos)</option>
-                                <option value="Urbana">👕 Línea Urbana / Corporativa</option>
+                                <option value="Bombero">🚒 Bombero</option>
+                                <option value="Empresas">🏢 Empresas</option>
+                                <option value="Org. Nacionales">🏛️ Org. Nacionales</option>
+                                <option value="Org. Provinciales">📍 Org. Provinciales</option>
                                 <option value="Tercerizados">🤝 Productos Tercerizados</option>
                             </select>
                         </div>
@@ -3350,9 +3358,10 @@
                     <label for="clientDbCategoryFilter" style="font-size: 0.85rem; font-weight: 700; color: var(--text-secondary);">Filtrar por Línea:</label>
                     <select id="clientDbCategoryFilter" class="form-control" style="width: auto; min-width: 210px; font-weight: 600;">
                         <option value="ALL">📋 Todos los Clientes</option>
-                        <option value="Deportiva">⚽ Línea Deportiva</option>
-                        <option value="Egresados">🎓 Línea Egresados</option>
-                        <option value="Urbana">👕 Línea Urbana</option>
+                        <option value="Bombero">🚒 Bombero</option>
+                        <option value="Empresas">🏢 Empresas</option>
+                        <option value="Org. Nacionales">🏛️ Org. Nacionales</option>
+                        <option value="Org. Provinciales">📍 Org. Provinciales</option>
                         <option value="Tercerizados">🤝 Productos Tercerizados</option>
                     </select>
                 </div>
@@ -3998,9 +4007,10 @@
                             <div>
                                 <label for="fichaEditCategory" style="font-size: 0.75rem; font-weight: 700; color: #1c1917; display: block; margin-bottom: 4px;">Línea de Producto</label>
                                 <select id="fichaEditCategory" class="form-control" style="background: #ffffff;">
-                                    <option value="Deportiva">⚽ Línea Deportiva (Clubes / Equipos)</option>
-                                    <option value="Egresados">🎓 Línea Egresados (Colegios / Promos)</option>
-                                    <option value="Urbana">👕 Línea Urbana / Casual</option>
+                                    <option value="Bombero">🚒 Bombero</option>
+                                    <option value="Empresas">🏢 Empresas</option>
+                                    <option value="Org. Nacionales">🏛️ Org. Nacionales</option>
+                                    <option value="Org. Provinciales">📍 Org. Provinciales</option>
                                     <option value="Tercerizados">🤝 Productos Tercerizados</option>
                                     <option value="Empresarial / Corporativa">🏢 Empresarial / Corporativa</option>
                                 </select>
@@ -4279,9 +4289,9 @@
 
                 if (products.length === 0 && leads.length === 0 && presupuestos.length === 0) {
                     const sampleProducts = [
-                        { id: '101', sku: 'DEP-001', name: 'Camiseta de Juego Sublimada', category: 'Deportiva', price: 18500, stock: 50, createdAt: new Date().toISOString() },
-                        { id: '102', sku: 'EGR-001', name: 'Buzo Egresados Canguro', category: 'Egresados', price: 34000, stock: 30, createdAt: new Date().toISOString() },
-                        { id: '103', sku: 'URB-001', name: 'Remera Algodón Peinado', category: 'Urbana', price: 12500, stock: 100, createdAt: new Date().toISOString() },
+                        { id: '101', sku: 'BOM-001', name: 'Campera Operativa Bombero', category: 'Bombero', price: 48500, stock: 50, createdAt: new Date().toISOString() },
+                        { id: '102', sku: 'EMP-001', name: 'Chomba Corporativa Empresas', category: 'Empresas', price: 24000, stock: 30, createdAt: new Date().toISOString() },
+                        { id: '103', sku: 'NAC-001', name: 'Uniforme Org. Nacionales', category: 'Org. Nacionales', price: 32500, stock: 100, createdAt: new Date().toISOString() },
                         ...defaultTercerizados
                     ];
 
@@ -4832,9 +4842,10 @@
                 let prefix = 'ART';
                 if (category) {
                     const catUpper = category.toUpperCase();
-                    if (catUpper.includes('DEPORTIV')) prefix = 'DEP';
-                    else if (catUpper.includes('EGRESAD')) prefix = 'EGR';
-                    else if (catUpper.includes('URBAN')) prefix = 'URB';
+                    if (catUpper.includes('BOMBER')) prefix = 'BOM';
+                    else if (catUpper.includes('EMPRES')) prefix = 'EMP';
+                    else if (catUpper.includes('NACIONAL')) prefix = 'NAC';
+                    else if (catUpper.includes('PROVINCIAL')) prefix = 'PRO';
                     else if (catUpper.includes('TERCERIZ')) prefix = 'TER';
                 }
 
@@ -4857,7 +4868,7 @@
             // Al seleccionar una línea en el formulario de producto, autogenerar SKU si está vacío o si tenía un SKU autogenerado anterior
             productCategoryInput.addEventListener('change', () => {
                 const currentSku = productSKUInput.value.trim();
-                if (!currentSku || (!editingProductIdInput.value && /^(DEP|EGR|URB|TER|ART)-\d+$/i.test(currentSku))) {
+                if (!currentSku || (!editingProductIdInput.value && /^(BOM|EMP|NAC|PRO|TER|ART)-\d+$/i.test(currentSku))) {
                     productSKUInput.value = generateAutoSKU(productCategoryInput.value);
                 }
             });
@@ -4880,18 +4891,19 @@
                 bItemQuickSelect.innerHTML = '<option value="">-- Elegir prenda propia o 🤝 Producto Tercerizado --</option>';
 
                 const groups = [
-                    { key: 'terceriz', label: '🤝 PRODUCTOS TERCERIZADOS (Para Cotizar)' },
-                    { key: 'deportiv', label: '⚽ LÍNEA DEPORTIVA' },
-                    { key: 'egresad',  label: '🎓 LÍNEA EGRESADOS' },
-                    { key: 'urban',    label: '👕 LÍNEA URBANA' },
-                    { key: 'otros',    label: '📦 OTROS ARTÍCULOS' }
+                    { key: 'terceriz',   label: '🤝 PRODUCTOS TERCERIZADOS (Para Cotizar)' },
+                    { key: 'bomber',     label: '🚒 LÍNEA BOMBERO' },
+                    { key: 'empres',     label: '🏢 LÍNEA EMPRESAS' },
+                    { key: 'nacional',   label: '🏛️ ORG. NACIONALES' },
+                    { key: 'provincial', label: '📍 ORG. PROVINCIALES' },
+                    { key: 'otros',      label: '📦 OTROS ARTÍCULOS' }
                 ];
 
                 groups.forEach(g => {
                     const groupItems = products.filter(p => {
                         const cat = (p.category || '').toLowerCase();
                         if (g.key === 'otros') {
-                            return !cat.includes('terceriz') && !cat.includes('deportiv') && !cat.includes('egresad') && !cat.includes('urban');
+                            return !cat.includes('terceriz') && !cat.includes('bomber') && !cat.includes('empres') && !cat.includes('nacional') && !cat.includes('provincial');
                         }
                         return cat.includes(g.key);
                     });
@@ -5032,9 +5044,10 @@
 
                 if (p.category) {
                     const catUpper = p.category.toUpperCase();
-                    if (catUpper.includes('DEPORTIV')) bLineInput.value = 'DEPORTIVO';
-                    else if (catUpper.includes('EGRESAD')) bLineInput.value = 'EGRESADOS';
-                    else if (catUpper.includes('URBAN')) bLineInput.value = 'URBANO';
+                    if (catUpper.includes('BOMBER')) bLineInput.value = 'BOMBERO';
+                    else if (catUpper.includes('EMPRES')) bLineInput.value = 'EMPRESAS';
+                    else if (catUpper.includes('NACIONAL')) bLineInput.value = 'ORG. NACIONALES';
+                    else if (catUpper.includes('PROVINCIAL')) bLineInput.value = 'ORG. PROVINCIALES';
                     else if (catUpper.includes('TERCERIZ')) {
                         bLineInput.value = 'TERCERIZADOS';
                         if (!bItemObsInput.value.trim()) {
@@ -5472,7 +5485,7 @@
                 bWhatsAppInput.value = '';
                 bEmailInput.value = '';
                 bLocalityInput.value = '';
-                bLineInput.value = 'DEPORTIVO';
+                bLineInput.value = 'BOMBERO';
                 bDeliveryDateInput.value = '15 a 20 días hábiles';
                 bPaymentTermsInput.value = 'Transferencia / efectivo / a convenir';
                 bDeliveryPlaceInput.value = 'Retiro en local / Despacho a terminal';
@@ -5549,7 +5562,7 @@
                 document.getElementById('viewBWhatsApp').textContent = bWhatsAppInput.value.trim() || '---';
                 document.getElementById('viewBEmail').textContent = bEmailInput.value.trim() || '---';
                 document.getElementById('viewBLocality').textContent = bLocalityInput.value.trim() || '---';
-                document.getElementById('viewBLine').textContent = (bLineInput.value || 'DEPORTIVO').toUpperCase();
+                document.getElementById('viewBLine').textContent = (bLineInput.value || 'BOMBERO').toUpperCase();
 
                 document.getElementById('viewBPaymentTerms').textContent = bPaymentTermsInput.value.trim() || 'Transferencia / efectivo / a convenir';
                 document.getElementById('viewBDeliveryDate').textContent = bDeliveryDateInput.value.trim() || '[Completar]';
@@ -5768,12 +5781,13 @@
                 // Sincronizar automáticamente el presupuesto guardado con el Historial del Cliente (Base de Datos de Clientes / CRM / Agenda)
                 const leads = getLeads();
                 const phoneStr = bWhatsAppInput.value.trim() || bContactInput.value.trim() || 'Sin datos';
-                let categoryStr = 'Deportiva';
+                let categoryStr = 'Bombero';
                 if (bLineInput.value) {
                     const lineVal = bLineInput.value.toUpperCase();
-                    if (lineVal.includes('DEPORTIV')) categoryStr = 'Deportiva';
-                    else if (lineVal.includes('EGRESAD')) categoryStr = 'Egresados';
-                    else if (lineVal.includes('URBAN')) categoryStr = 'Urbana';
+                    if (lineVal.includes('BOMBER')) categoryStr = 'Bombero';
+                    else if (lineVal.includes('EMPRES')) categoryStr = 'Empresas';
+                    else if (lineVal.includes('NACIONAL')) categoryStr = 'Org. Nacionales';
+                    else if (lineVal.includes('PROVINCIAL')) categoryStr = 'Org. Provinciales';
                 }
 
                 const existingLeadIndex = leads.findIndex(l => (l.clientName || '').toLowerCase() === clientName.toLowerCase());
@@ -5879,7 +5893,7 @@
                     bWhatsAppInput.value = budgetObj.cliente.whatsapp || '';
                     bEmailInput.value = budgetObj.cliente.correo || '';
                     bLocalityInput.value = budgetObj.cliente.localidad || '';
-                    bLineInput.value = budgetObj.cliente.linea || 'DEPORTIVO';
+                    bLineInput.value = budgetObj.cliente.linea || 'BOMBERO';
                 }
 
                 if (budgetObj.financiero) {
@@ -7307,7 +7321,7 @@
                 const normalizedStage = isLeadInOrder(lead.stage) ? 'Pedido' : 'En Tratativa';
                 document.getElementById('crmClientName').value = lead.clientName || '';
                 document.getElementById('crmPhone').value = lead.phone || '';
-                document.getElementById('crmCategory').value = lead.category || 'Deportiva';
+                document.getElementById('crmCategory').value = lead.category || 'Bombero';
                 document.getElementById('crmStage').value = normalizedStage;
                 updateCrmPassToOrderBtnUI(normalizedStage);
                 document.getElementById('crmTotalValue').value = lead.totalValue || '';
@@ -7343,7 +7357,7 @@
                 const normalizedStage = isLeadInOrder(lead.stage) ? 'Pedido' : 'En Tratativa';
                 document.getElementById('crmClientName').value = lead.clientName || '';
                 document.getElementById('crmPhone').value = lead.phone || '';
-                document.getElementById('crmCategory').value = lead.category || 'Deportiva';
+                document.getElementById('crmCategory').value = lead.category || 'Bombero';
                 document.getElementById('crmStage').value = normalizedStage;
                 updateCrmPassToOrderBtnUI(normalizedStage);
                 document.getElementById('crmTotalValue').value = lead.totalValue || '';
@@ -7550,7 +7564,7 @@
                 const editingId = editingLeadIdInput.value;
                 const clientName = document.getElementById('crmClientName').value.trim();
                 const phone = document.getElementById('crmPhone').value.trim();
-                const category = document.getElementById('crmCategory').value || 'Deportiva';
+                const category = document.getElementById('crmCategory').value || 'Bombero';
                 const tratType = crmTratativaType ? crmTratativaType.value : '💬 WhatsApp / Mensaje';
                 const stageInput = document.getElementById('crmStage').value;
                 const totalValueRaw = document.getElementById('crmTotalValue').value.trim();
@@ -9423,7 +9437,7 @@
                 if (emailInput) emailInput.value = lead.email || '';
                 if (addressInput) addressInput.value = lead.address || '';
                 if (localityInput) localityInput.value = lead.locality || '';
-                if (categoryInput) categoryInput.value = lead.category || 'Deportiva';
+                if (categoryInput) categoryInput.value = lead.category || 'Bombero';
                 if (notesInput) notesInput.value = lead.notes || '';
 
                 if (fichaDatosEditError) fichaDatosEditError.style.display = 'none';
@@ -10538,7 +10552,7 @@
                 const email = clientDbEmail.value.trim();
                 const address = clientDbAddress ? clientDbAddress.value.trim() : '';
                 const locality = clientDbLocality.value.trim();
-                const category = clientDbCategory.value || 'Deportiva';
+                const category = clientDbCategory.value || 'Bombero';
                 const notes = clientDbNotes.value.trim();
                 const editId = clientDbEditId.value;
 
@@ -10680,10 +10694,11 @@
 
                 if (lead.category) {
                     const catUp = lead.category.toUpperCase();
-                    if (catUp.includes('EGRESAD')) bLineInput.value = 'EGRESADOS';
-                    else if (catUp.includes('URBAN')) bLineInput.value = 'URBANO';
+                    if (catUp.includes('EMPRES')) bLineInput.value = 'EMPRESAS';
+                    else if (catUp.includes('NACIONAL')) bLineInput.value = 'ORG. NACIONALES';
+                    else if (catUp.includes('PROVINCIAL')) bLineInput.value = 'ORG. PROVINCIALES';
                     else if (catUp.includes('TERCERIZ')) bLineInput.value = 'TERCERIZADOS';
-                    else bLineInput.value = 'DEPORTIVO';
+                    else bLineInput.value = 'BOMBERO';
                 }
 
                 updateBudgetView();
@@ -10756,7 +10771,7 @@
                 clientDbEmail.value = lead.email || '';
                 if (clientDbAddress) clientDbAddress.value = lead.address || '';
                 clientDbLocality.value = lead.locality || '';
-                clientDbCategory.value = lead.category || 'Deportiva';
+                clientDbCategory.value = lead.category || 'Bombero';
                 clientDbNotes.value = lead.notes || '';
                 clientDbErrorMsg.classList.remove('visible');
 
@@ -10839,11 +10854,14 @@
                 filtered.forEach((lead) => {
                     const originalIndex = leads.findIndex(l => l.id === lead.id);
                     const clientCode = `CLI-${String((originalIndex >= 0 ? originalIndex : 0) + 1).padStart(3, '0')}`;
-                    const catClass = lead.category === 'Deportiva'
-                        ? 'cat-deportiva'
-                        : (lead.category === 'Egresados'
-                            ? 'cat-egresados'
-                            : (lead.category === 'Tercerizados' ? 'cat-tercerizados' : 'cat-urbana'));
+                    const catLow = (lead.category || '').toLowerCase();
+                    const catClass = catLow.includes('empres')
+                        ? 'cat-empresas'
+                        : (catLow.includes('nacional')
+                            ? 'cat-nacionales'
+                            : (catLow.includes('provincial')
+                                ? 'cat-provinciales'
+                                : (catLow.includes('terceriz') ? 'cat-tercerizados' : 'cat-bombero')));
 
                     // Contar presupuestos vinculados al historial de este cliente
                     const clientBudgets = getClientBudgets(lead);
@@ -10870,7 +10888,7 @@
                         <td style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;">
                             ${lead.locality ? `📍 ${escapeHTML(lead.locality)}` : '<span style="color:#94a3b8;">-</span>'}
                         </td>
-                        <td><span class="cat-badge ${catClass}">${escapeHTML(lead.category || 'Deportiva')}</span></td>
+                        <td><span class="cat-badge ${catClass}">${escapeHTML(lead.category || 'Bombero')}</span></td>
                         <td style="text-align: center;">
                             <button type="button" data-clientdb-budgets="${lead.id}" onclick="event.stopPropagation(); window.openClientFichaAutomatically('${lead.id}', 'PRESUPUESTOS');" style="cursor: pointer; display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: ${clientBudgets.length > 0 ? '#fff5f2' : '#f1f5f9'}; color: ${clientBudgets.length > 0 ? '#F3542C' : '#64748b'}; border: 1px solid ${clientBudgets.length > 0 ? '#fed7aa' : '#e2e8f0'};" title="Ver presupuestos en el historial de este cliente">
                                 📄 ${clientBudgets.length} ${clientBudgets.length === 1 ? 'Presupuesto' : 'Presupuestos'}
@@ -12446,7 +12464,7 @@
                             const email = valOf(row, 'email');
                             const address = valOf(row, 'address');
                             const locality = valOf(row, 'locality');
-                            const category = valOf(row, 'category') || 'Deportiva';
+                            const category = valOf(row, 'category') || 'Bombero';
                             const cuit = valOf(row, 'cuit');
                             const code = valOf(row, 'code');
                             const rawNotes = valOf(row, 'notes');
@@ -12479,7 +12497,7 @@
                                     email: email || prev.email || '',
                                     address: address || prev.address || '',
                                     locality: locality || prev.locality || '',
-                                    category: category || prev.category || 'Deportiva',
+                                    category: category || prev.category || 'Bombero',
                                     notes: notes ? (prev.notes && !prev.notes.includes(notes) ? `${prev.notes} | ${notes}` : (prev.notes || notes)) : (prev.notes || ''),
                                     updatedAt: nowIso
                                 };
@@ -12530,7 +12548,7 @@
                             if (!name) { skipped++; return; }
 
                             let sku = valOf(row, 'sku');
-                            const category = valOf(row, 'category') || 'Urbana';
+                            const category = valOf(row, 'category') || 'Bombero';
                             const price = parseExcelNumber(valOf(row, 'price'));
                             const stock = Math.max(0, Math.round(parseExcelNumber(valOf(row, 'stock'))));
 
@@ -12683,7 +12701,7 @@
                     downloadCsvTemplate(
                         'Plantilla_Clientes_elmundodelbombero.csv',
                         ['Codigo', 'Razon Social', 'Contacto', 'Telefono', 'Email', 'Direccion', 'Localidad', 'Rubro', 'CUIT', 'Observaciones'],
-                        [['CLI-001', 'Cuartel Bomberos Voluntarios Centro', 'Juan Perez', '11 4455-6677', 'compras@bomberos.org', 'Av. San Martin 450', 'CABA', 'Deportiva', '30-12345678-9', 'Cliente migrado de Go Macri']]
+                        [['CLI-001', 'Cuartel Bomberos Voluntarios Centro', 'Juan Perez', '11 4455-6677', 'compras@bomberos.org', 'Av. San Martin 450', 'CABA', 'Bombero', '30-12345678-9', 'Cliente migrado de Go Macri']]
                     );
                 });
             }
@@ -12693,7 +12711,7 @@
                     downloadCsvTemplate(
                         'Plantilla_Articulos_elmundodelbombero.csv',
                         ['Codigo', 'Descripcion', 'Rubro', 'Precio', 'Stock'],
-                        [['ART-001', 'Buzo Ignifugo Operativo', 'Urbana', '45000', '25']]
+                        [['ART-001', 'Buzo Ignifugo Operativo', 'Bombero', '45000', '25']]
                     );
                 });
             }

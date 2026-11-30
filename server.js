@@ -1,10 +1,15 @@
 const express = require('express');
+const fs = require('fs');
 const path = require('path');
 const { Pool } = require('pg');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const DEFAULT_MASTER_PASSWORD = process.env.MASTER_PASSWORD || 'bombero1234';
+
+const publicIndex = path.join(__dirname, 'public', 'index.html');
+const rootFallbackHtml = path.join(__dirname, 'CRM EL MUNDO DEL BOMBERO - copia.html');
+const entryHtmlPath = fs.existsSync(publicIndex) ? publicIndex : rootFallbackHtml;
 
 app.use(express.json({ limit: '25mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
@@ -206,7 +211,7 @@ app.post('/api/change-master-password', async (req, res) => {
 
 // Cualquier otra ruta devuelve el frontend principal
 app.get('*', (_req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+  res.sendFile(fs.existsSync(publicIndex) ? publicIndex : rootFallbackHtml);
 });
 
 initDatabase()
