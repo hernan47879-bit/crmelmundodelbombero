@@ -894,8 +894,112 @@
             padding: 6px 0;
         }
 
+        @keyframes dropdownFadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-6px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
         .task-dropdown-menu.show {
             display: flex;
+            animation: dropdownFadeSlide 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .suggestions-dropdown[style*="display: block"] {
+            animation: dropdownFadeSlide 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Acordeón animado para grupos de la barra lateral */
+        .sidebar-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-group-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            background: none;
+            border: none;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            color: #94a3b8;
+            padding: 10px 12px 6px 12px;
+            cursor: pointer;
+            transition: color 0.18s ease;
+        }
+
+        .sidebar-group-toggle:hover {
+            color: #ffffff;
+        }
+
+        .sidebar-group-arrow {
+            font-size: 0.62rem;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            display: inline-block;
+        }
+
+        .sidebar-group.collapsed .sidebar-group-arrow {
+            transform: rotate(-90deg);
+        }
+
+        .sidebar-group-items {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            overflow: hidden;
+            max-height: 500px;
+            opacity: 1;
+            transform: translateY(0);
+            transition: max-height 0.28s ease, opacity 0.22s ease, transform 0.22s ease;
+        }
+
+        .sidebar-group.collapsed .sidebar-group-items {
+            max-height: 0;
+            opacity: 0;
+            transform: translateY(-4px);
+            pointer-events: none;
+        }
+
+        /* Pantalla completa para Costos y Precios */
+        #costosFullscreenOverlay {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 95000;
+            background: #ffffff;
+            display: none;
+            flex-direction: column;
+        }
+
+        #costosFullscreenOverlay.open {
+            display: flex;
+            animation: sectionFadeIn 0.2s ease-out;
+        }
+
+        #costosMinimizedDock {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 95001;
+            background: linear-gradient(135deg, #09090b 0%, #1c1917 100%);
+            color: #ffffff;
+            border: 1.5px solid #F3542C;
+            border-radius: 999px;
+            padding: 8px 14px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
         }
 
         .task-dropdown-item {
@@ -1530,6 +1634,11 @@
             #authLoginOverlay,
             #usersSection,
             #excelImportSection,
+            #teamTasksSection,
+            #teamChatSection,
+            #costosFullscreenOverlay,
+            #costosMinimizedDock,
+            #productStockModal,
             #agendaSection,
             #ordersControlSection,
             #databaseSection,
@@ -1594,55 +1703,88 @@
                 </div>
 
                 <nav class="sidebar-nav">
-                    <div class="sidebar-group-label">Comercial</div>
-                    <a href="#agendaSection" class="sidebar-link active" data-section="agendaSection">
-                        <span class="sidebar-icon">📌</span>
-                        <span>Agenda</span>
-                    </a>
-                    <a href="#budgetSection" class="sidebar-link" data-section="budgetSection">
-                        <span class="sidebar-icon">📄</span>
-                        <span>Presupuestos</span>
-                    </a>
-                    <a href="#orderSection" class="sidebar-link" data-section="orderSection">
-                        <span class="sidebar-icon">📋</span>
-                        <span>Nota Pedido</span>
-                    </a>
-                    <a href="#ordersControlSection" class="sidebar-link" data-section="ordersControlSection">
-                        <span class="sidebar-icon">📦</span>
-                        <span>Pedidos</span>
-                    </a>
+                    <div class="sidebar-group" data-group="comercial">
+                        <button type="button" class="sidebar-group-toggle" onclick="window.toggleSidebarGroup('comercial')">
+                            <span>Comercial</span>
+                            <span class="sidebar-group-arrow">▼</span>
+                        </button>
+                        <div class="sidebar-group-items">
+                            <a href="#agendaSection" class="sidebar-link active" data-section="agendaSection">
+                                <span class="sidebar-icon">📌</span>
+                                <span>Agenda</span>
+                            </a>
+                            <a href="#budgetSection" class="sidebar-link" data-section="budgetSection">
+                                <span class="sidebar-icon">📄</span>
+                                <span>Presupuestos</span>
+                            </a>
+                            <a href="#orderSection" class="sidebar-link" data-section="orderSection">
+                                <span class="sidebar-icon">📋</span>
+                                <span>Nota Pedido</span>
+                            </a>
+                            <a href="#ordersControlSection" class="sidebar-link" data-section="ordersControlSection">
+                                <span class="sidebar-icon">📦</span>
+                                <span>Pedidos</span>
+                            </a>
+                            <a href="#costosSection" class="sidebar-link" data-section="costosSection">
+                                <span class="sidebar-icon">💰</span>
+                                <span>Costos y Precios</span>
+                            </a>
+                        </div>
+                    </div>
 
-                    <div class="sidebar-group-label">Directorio</div>
-                    <a href="#clientsDbSection" class="sidebar-link" data-section="clientsDbSection">
-                        <span class="sidebar-icon">👥</span>
-                        <span>Clientes</span>
-                    </a>
-                    <a href="#databaseSection" class="sidebar-link" data-section="databaseSection">
-                        <span class="sidebar-icon">🏷️</span>
-                        <span>Productos</span>
-                    </a>
-                    <a href="#stockSection" class="sidebar-link" data-section="stockSection">
-                        <span class="sidebar-icon">👕</span>
-                        <span>Catálogo</span>
-                    </a>
-                    <a href="#excelImportSection" class="sidebar-link" data-section="excelImportSection">
-                        <span class="sidebar-icon">📥</span>
-                        <span>Importar Excel</span>
-                    </a>
+                    <div class="sidebar-group" data-group="directorio">
+                        <button type="button" class="sidebar-group-toggle" onclick="window.toggleSidebarGroup('directorio')">
+                            <span>Directorio</span>
+                            <span class="sidebar-group-arrow">▼</span>
+                        </button>
+                        <div class="sidebar-group-items">
+                            <a href="#clientsDbSection" class="sidebar-link" data-section="clientsDbSection">
+                                <span class="sidebar-icon">👥</span>
+                                <span>Clientes</span>
+                            </a>
+                            <a href="#databaseSection" class="sidebar-link" data-section="databaseSection">
+                                <span class="sidebar-icon">🏷️</span>
+                                <span>Productos</span>
+                            </a>
+                            <a href="#stockSection" class="sidebar-link" data-section="stockSection">
+                                <span class="sidebar-icon">👕</span>
+                                <span>Catálogo</span>
+                            </a>
+                            <a href="#excelImportSection" class="sidebar-link" data-section="excelImportSection">
+                                <span class="sidebar-icon">📥</span>
+                                <span>Importar Excel</span>
+                            </a>
+                        </div>
+                    </div>
 
-                    <div class="sidebar-group-label">Gestión</div>
-                    <a href="#crmSection" class="sidebar-link" data-section="crmSection">
-                        <span class="sidebar-icon">🤝</span>
-                        <span>CRM</span>
-                    </a>
-                    <a href="#reportsSection" class="sidebar-link" data-section="reportsSection">
-                        <span class="sidebar-icon">📊</span>
-                        <span>Reportes</span>
-                    </a>
-                    <a href="#usersSection" class="sidebar-link" data-section="usersSection">
-                        <span class="sidebar-icon">🔐</span>
-                        <span>Usuarios</span>
-                    </a>
+                    <div class="sidebar-group" data-group="gestion">
+                        <button type="button" class="sidebar-group-toggle" onclick="window.toggleSidebarGroup('gestion')">
+                            <span>Gestión</span>
+                            <span class="sidebar-group-arrow">▼</span>
+                        </button>
+                        <div class="sidebar-group-items">
+                            <a href="#crmSection" class="sidebar-link" data-section="crmSection">
+                                <span class="sidebar-icon">🤝</span>
+                                <span>CRM</span>
+                            </a>
+                            <a href="#teamTasksSection" class="sidebar-link" data-section="teamTasksSection">
+                                <span class="sidebar-icon">✅</span>
+                                <span>Tareas Equipo</span>
+                            </a>
+                            <a href="#teamChatSection" class="sidebar-link" data-section="teamChatSection">
+                                <span class="sidebar-icon">💬</span>
+                                <span>Chat Equipo</span>
+                            </a>
+                            <a href="#reportsSection" class="sidebar-link" data-section="reportsSection">
+                                <span class="sidebar-icon">📊</span>
+                                <span>Reportes</span>
+                            </a>
+                            <a href="#usersSection" class="sidebar-link" data-section="usersSection">
+                                <span class="sidebar-icon">🔐</span>
+                                <span>Usuarios</span>
+                            </a>
+                        </div>
+                    </div>
                 </nav>
             </div>
 
@@ -1685,6 +1827,23 @@
                     </span>
                     <div style="display: inline-flex; align-items: center; gap: 6px; background: #fff5f2; border: 1px solid #fed7aa; padding: 4px 10px; border-radius: 999px;">
                         <span id="activeUserTopBadge" style="font-size: 0.78rem; font-weight: 800; color: #d9411b;">👤 Sin sesión</span>
+                        <button type="button" id="topQuickChatBtn" style="position: relative; background: #ffffff; color: #111827; border: 1px solid #fed7aa; border-radius: 999px; padding: 2px 9px; font-size: 0.72rem; font-weight: 700; cursor: pointer;" title="Abrir Chat Interno del Equipo">
+                            💬 Chat <span id="topChatUnreadBadge" style="display: none; background: #F3542C; color: #ffffff; border-radius: 999px; padding: 0 5px; font-size: 0.65rem; margin-left: 3px;">0</span>
+                        </button>
+                        <div style="position: relative; display: inline-block;">
+                            <button type="button" id="topNotifBellBtn" style="position: relative; background: #ffffff; color: #111827; border: 1px solid #fed7aa; border-radius: 999px; padding: 2px 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer;" title="Centro de Notificaciones en Vivo">
+                                🔔 <span id="topNotifBadge" style="display: none; background: #F3542C; color: #ffffff; border-radius: 999px; padding: 0 5px; font-size: 0.65rem; margin-left: 2px;">0</span>
+                            </button>
+                            <div id="topNotifDropdown" style="display: none; position: absolute; top: calc(100% + 8px); right: 0; width: 340px; max-width: 90vw; max-height: 400px; overflow-y: auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 18px 36px -6px rgba(15, 23, 42, 0.22); z-index: 25000; padding: 12px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; margin-bottom: 8px;">
+                                    <strong style="font-size: 0.86rem; color: #111827;">🔔 Notificaciones del Equipo</strong>
+                                    <button type="button" id="clearTopNotifsBtn" style="background: none; border: none; color: #F3542C; font-size: 0.74rem; font-weight: 700; cursor: pointer;">Marcar leídas</button>
+                                </div>
+                                <div id="topNotifList" style="display: flex; flex-direction: column; gap: 8px; font-size: 0.8rem;">
+                                    <div style="color: #64748b; text-align: center; padding: 12px;">Sin notificaciones nuevas.</div>
+                                </div>
+                            </div>
+                        </div>
                         <button type="button" id="topManageUsersBtn" style="background: #ffffff; color: #F3542C; border: 1px solid #fdba74; border-radius: 999px; padding: 2px 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer;" title="Crear o administrar usuarios y contraseñas">
                             🔐 Usuarios
                         </button>
@@ -2812,6 +2971,16 @@
                             <label for="productPrice" class="form-label">Precio Unitario ($) *</label>
                             <input type="number" id="productPrice" class="form-control" placeholder="0.00" min="0" step="0.01">
                         </div>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="productStockDelta" class="form-label">Stock Inicial / Sumar Stock (Opcional)</label>
+                            <input type="number" id="productStockDelta" class="form-control" placeholder="0" min="0" step="1">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="productLotNumber" class="form-label">N.º de Lote (Opcional)</label>
+                            <input type="text" id="productLotNumber" class="form-control" placeholder="Ej: LOT-2026-01">
+                        </div>
                     </div>
 
                     <div style="margin-top: 16px; display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;">
@@ -2854,6 +3023,7 @@
                             <th>Nombre de la Prenda / Producto</th>
                             <th>Línea de Producto</th>
                             <th>Precio Unitario ($)</th>
+                            <th>Stock &amp; Trazabilidad</th>
                             <th style="width: 150px; text-align: center;">Acciones</th>
                         </tr>
                     </thead>
@@ -3678,6 +3848,132 @@
             </div>
         </section>
 
+        <!-- ==========================================
+           12. SECCIÓN: TAREAS DEL EQUIPO
+           ========================================== -->
+        <section id="teamTasksSection" class="card full-width-card app-section">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div>
+                    <h2 class="card-title">✅ Tareas del Equipo</h2>
+                    <p class="card-description">Asigná, filtrá y completá tareas para todo el equipo o usuarios específicos con sincronización en vivo.</p>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <span id="teamTasksCountPending" style="background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;">0 Pendientes</span>
+                    <span id="teamTasksCountProgress" style="background: #fef9c3; color: #854d0e; border: 1px solid #fde047; padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;">0 En Proceso</span>
+                    <span id="teamTasksCountDone" style="background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;">0 Completadas</span>
+                </div>
+            </div>
+
+            <div style="background: #f8fafc; padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 20px;">
+                <h3 id="teamTaskFormTitle" style="font-size: 0.98rem; font-weight: 800; color: var(--text-primary); margin: 0 0 12px 0;">➕ Nueva Tarea de Equipo</h3>
+                <form id="teamTaskForm" novalidate>
+                    <input type="hidden" id="teamTaskEditId" value="">
+                    <div class="crm-form-grid">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="teamTaskTitle" class="form-label">Título de la Tarea *</label>
+                            <input type="text" id="teamTaskTitle" class="form-control" placeholder="Ej: Enviar presupuesto a Cuartel Centro" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="teamTaskAssignee" class="form-label">Asignado a</label>
+                            <select id="teamTaskAssignee" class="form-control">
+                                <option value="ALL">👥 Todo el Equipo</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="teamTaskPriority" class="form-label">Prioridad</label>
+                            <select id="teamTaskPriority" class="form-control">
+                                <option value="Alta">🔴 Alta</option>
+                                <option value="Media" selected>🟡 Media</option>
+                                <option value="Baja">🟢 Baja</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="teamTaskStatus" class="form-label">Estado</label>
+                            <select id="teamTaskStatus" class="form-control">
+                                <option value="Pendiente">⏳ Pendiente</option>
+                                <option value="En Proceso">🔄 En Proceso</option>
+                                <option value="Completada">✅ Completada</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="teamTaskDueDate" class="form-label">Fecha Límite</label>
+                            <input type="date" id="teamTaskDueDate" class="form-control">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0; grid-column: 1 / -1;">
+                            <label for="teamTaskDesc" class="form-label">Descripción / Detalle</label>
+                            <input type="text" id="teamTaskDesc" class="form-control" placeholder="Instrucciones o comentarios para el equipo...">
+                        </div>
+                    </div>
+                    <div style="margin-top: 14px; display: flex; justify-content: flex-end; gap: 10px;">
+                        <button type="button" id="teamTaskCancelBtn" class="btn btn-secondary" style="display: none; width: auto;">Cancelar Edición</button>
+                        <button type="submit" id="teamTaskSubmitBtn" class="btn btn-primary" style="width: auto;">💾 Guardar Tarea</button>
+                    </div>
+                </form>
+            </div>
+
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; background: #ffffff; padding: 12px 16px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                <select id="teamTaskFilterStatus" class="form-control" style="width: auto; min-width: 180px;">
+                    <option value="ALL">📋 Todos los Estados</option>
+                    <option value="Pendiente">⏳ Pendientes</option>
+                    <option value="En Proceso">🔄 En Proceso</option>
+                    <option value="Completada">✅ Completadas</option>
+                </select>
+                <select id="teamTaskFilterAssignee" class="form-control" style="width: auto; min-width: 200px;">
+                    <option value="ALL_FILTER">👥 Todos los Responsables</option>
+                    <option value="MINE">👤 Mis Tareas + Todo el Equipo</option>
+                </select>
+            </div>
+
+            <div class="table-responsive">
+                <table class="products-table">
+                    <thead>
+                        <tr>
+                            <th>Prioridad</th>
+                            <th>Tarea</th>
+                            <th>Asignado a</th>
+                            <th>Fecha Límite</th>
+                            <th>Estado</th>
+                            <th style="width: 170px; text-align: center;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teamTasksTableBody"></tbody>
+                </table>
+            </div>
+            <div id="teamTasksEmptyState" class="empty-state" style="padding: 24px; display: none;">
+                <p class="empty-state-text">No hay tareas registradas con este filtro.</p>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           13. SECCIÓN: CHAT INTERNO DEL EQUIPO
+           ========================================== -->
+        <section id="teamChatSection" class="card full-width-card app-section">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div>
+                    <h2 class="card-title">💬 Chat Interno del Equipo</h2>
+                    <p class="card-description">Canal general grupal y mensajes privados 1 a 1 entre los usuarios registrados, sincronizados en vivo.</p>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 260px 1fr; gap: 16px; min-height: 460px;">
+                <div style="background: #f8fafc; border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px;">
+                    <div style="font-size: 0.74rem; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.6px; padding: 4px 6px;">Canales</div>
+                    <div id="teamChatChannelsList" style="display: flex; flex-direction: column; gap: 6px;"></div>
+                </div>
+
+                <div style="background: #ffffff; border: 1px solid var(--border-color); border-radius: 12px; display: flex; flex-direction: column; overflow: hidden;">
+                    <div id="teamChatHeaderTitle" style="padding: 12px 16px; background: #fff5f2; border-bottom: 1px solid #fed7aa; font-weight: 800; color: #111827; font-size: 0.95rem;">
+                        📢 Canal General (Todo el Equipo)
+                    </div>
+                    <div id="teamChatMessagesBox" style="flex: 1; padding: 16px; overflow-y: auto; max-height: 380px; display: flex; flex-direction: column; gap: 10px; background: #fafafa;"></div>
+                    <form id="teamChatSendForm" style="display: flex; gap: 10px; padding: 12px; border-top: 1px solid var(--border-color); background: #ffffff;">
+                        <input type="text" id="teamChatMessageInput" class="form-control" placeholder="Escribí un mensaje para el equipo..." autocomplete="off" style="flex: 1;">
+                        <button type="submit" class="btn btn-primary" style="width: auto; padding: 10px 20px;">Enviar ➤</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
     </main>
 </div>
 
@@ -3829,6 +4125,10 @@
                     <span>📄</span>
                     <span>Presupuestos</span>
                     <span id="fichaSidebarBudgetsCount" style="margin-left: auto; background: rgba(255,255,255,0.18); padding: 1px 7px; border-radius: 999px; font-size: 0.73rem;">0</span>
+                </button>
+                <button type="button" class="ficha-nav-btn" data-ficha-view="ENVIO" onclick="switchFichaInternalView('ENVIO')">
+                    <span>🚚</span>
+                    <span>Datos de Envío</span>
                 </button>
 
                 <div style="margin-top: auto; padding-top: 14px; border-top: 1px solid #334155; display: flex; flex-direction: column; gap: 8px;">
@@ -4151,6 +4451,180 @@
 
                     <div id="fichaClientBudgetsEmpty" style="display: none; text-align: center; padding: 20px; background: #f8fafc; border-radius: 8px; border: 1px dashed var(--color-border); color: var(--color-text-muted); font-size: 0.86rem;">
                         Aún no hay presupuestos formales guardados para este cliente en el Cotizador. Hacé clic en <strong>"➕ Crear Presupuesto para este Cliente"</strong> para armar uno ahora.
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 5: DATOS DE ENVÍO -->
+                <div id="fichaSectionEnvio" class="ficha-section-block" style="display: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; flex-wrap: wrap; gap: 8px;">
+                        <div>
+                            <h4 style="margin: 0; font-size: 0.98rem; color: var(--color-primary); font-weight: 800;">🚚 Datos de Envío del Cliente</h4>
+                            <span style="font-size: 0.78rem; color: var(--color-text-muted);">Información logística guardada en la ficha y base de datos del cliente.</span>
+                        </div>
+                    </div>
+
+                    <div id="fichaEnvioSuccessToast" style="display: none; margin-bottom: 12px; padding: 10px 14px; border-radius: 8px; background: #ecfdf5; border: 1px solid #10b981; color: #065f46; font-weight: 700; font-size: 0.84rem;">
+                        ✅ Datos de envío guardados correctamente.
+                    </div>
+
+                    <div class="crm-form-grid">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="fichaEnvioTransporte" class="form-label">Servicio de Transporte</label>
+                            <select id="fichaEnvioTransporte" class="form-control">
+                                <option value="">Seleccionar transporte...</option>
+                                <option value="Correo Argentino">Correo Argentino</option>
+                                <option value="Andreani">Andreani</option>
+                                <option value="OCA">OCA</option>
+                                <option value="Via Cargo">Via Cargo</option>
+                                <option value="Buspack/Chevallier">Buspack/Chevallier</option>
+                                <option value="Expreso/Transporte">Expreso/Transporte</option>
+                                <option value="Moto Mensajería">Moto Mensajería</option>
+                                <option value="Retiro en Sucursal">Retiro en Sucursal</option>
+                                <option value="Otro">Otro (especificar)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="fichaEnvioOtroGroup" style="margin-bottom: 0; display: none;">
+                            <label for="fichaEnvioTransporteOtro" class="form-label">Especificar Otro Transporte</label>
+                            <input type="text" id="fichaEnvioTransporteOtro" class="form-control" placeholder="Nombre del transporte o expreso...">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="fichaEnvioDestinatario" class="form-label">Nombre y Apellido del Destinatario</label>
+                            <input type="text" id="fichaEnvioDestinatario" class="form-control" placeholder="Ej: Juan Pérez">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="fichaEnvioDni" class="form-label">DNI</label>
+                            <input type="text" id="fichaEnvioDni" class="form-control" placeholder="Ej: 30.123.456">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="fichaEnvioTelefono" class="form-label">Teléfono</label>
+                            <input type="text" id="fichaEnvioTelefono" class="form-control" placeholder="Ej: 11 4455-6677">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="fichaEnvioEmail" class="form-label">Correo Electrónico</label>
+                            <input type="email" id="fichaEnvioEmail" class="form-control" placeholder="Ej: envio@cliente.com">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0; grid-column: 1 / -1;">
+                            <label for="fichaEnvioDireccion" class="form-label">Dirección / Localidad / Sucursal</label>
+                            <input type="text" id="fichaEnvioDireccion" class="form-control" placeholder="Ej: Av. Rivadavia 1500, CABA / Sucursal Andreani Centro">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="fichaEnvioBulto" class="form-label">Bulto por defecto</label>
+                            <input type="text" id="fichaEnvioBulto" class="form-control" placeholder="Ej: 1 caja / 2 bultos">
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+                        <button type="button" id="saveFichaEnvioBtn" class="btn-submit" style="width: auto; padding: 10px 22px;">
+                            💾 Guardar Datos de Envío
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA COMPLETA: COSTOS Y PRECIOS (IFRAME) -->
+    <div id="costosFullscreenOverlay" class="no-print">
+        <div style="background: linear-gradient(135deg, #09090b 0%, #1c1917 100%); color: #ffffff; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 2px solid #F3542C;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="font-size: 1.15rem;">💰</span>
+                <strong style="font-size: 0.96rem; letter-spacing: -0.2px;">Costos y Precios — elmundodelbombero</strong>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <button type="button" id="minimizeCostosBtn" class="btn-secondary" style="padding: 6px 14px; font-size: 0.82rem; background: #27272a; color: #ffffff; border-color: #3f3f46;">
+                    ➖ Minimizar
+                </button>
+                <button type="button" id="closeCostosBtn" class="btn-primary" style="padding: 6px 14px; font-size: 0.82rem;">
+                    ✕ Cerrar
+                </button>
+            </div>
+        </div>
+        <iframe id="costosIframe" data-src="https://hernan47879-bit.github.io/calculadordecostos/?embed=1" src="about:blank" style="flex: 1; width: 100%; height: 100%; border: none; background: #ffffff;"></iframe>
+    </div>
+
+    <!-- BARRITA FLOTANTE MINIMIZADA DE COSTOS Y PRECIOS -->
+    <div id="costosMinimizedDock" class="no-print">
+        <span style="font-size: 0.84rem; font-weight: 700;">💰 Costos y Precios</span>
+        <button type="button" id="maximizeCostosBtn" style="background: #F3542C; color: #ffffff; border: none; border-radius: 999px; padding: 4px 10px; font-size: 0.76rem; font-weight: 700; cursor: pointer;">
+            🗖 Maximizar
+        </button>
+        <button type="button" id="closeCostosDockBtn" style="background: rgba(255,255,255,0.12); color: #ffffff; border: none; border-radius: 999px; padding: 4px 8px; font-size: 0.76rem; font-weight: 700; cursor: pointer;" title="Cerrar">
+            ✕
+        </button>
+    </div>
+
+    <!-- MODAL DE TRAZABILIDAD, STOCK Y LOTES DE PRODUCTO -->
+    <div id="productStockModal" class="modal-overlay no-print" style="display: none; z-index: 90000; align-items: center; justify-content: center;">
+        <div style="background: #ffffff; border-radius: 16px; width: 920px; max-width: 96vw; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); border: 1px solid #e2e8f0;">
+            <div style="background: linear-gradient(135deg, #09090b 0%, #1c1917 100%); color: #ffffff; padding: 16px 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+                <div>
+                    <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.8px; color: #fdba74; font-weight: 800;">📦 Trazabilidad e Historial de Stock</span>
+                    <h3 id="stockModalProductTitle" style="margin: 2px 0 0 0; font-size: 1.12rem; font-weight: 800;">Producto</h3>
+                </div>
+                <button type="button" id="closeProductStockModalBtn" style="background: rgba(255,255,255,0.12); color: #ffffff; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 6px 12px; font-weight: 700; cursor: pointer;">✕ Cerrar</button>
+            </div>
+            <div style="padding: 20px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px;">
+                <div style="background: #fff5f2; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 16px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+                        <h4 style="margin: 0; font-size: 0.95rem; font-weight: 800; color: #111827;">➕ Registrar Movimiento de Stock / Lote</h4>
+                        <div id="stockModalLivePreview" style="background: #ffffff; border: 1px solid #fdba74; border-radius: 999px; padding: 5px 14px; font-size: 0.82rem; font-weight: 800; color: #d9411b;">
+                            Stock actual: 0 + 0 = 0
+                        </div>
+                    </div>
+                    <div class="crm-form-grid">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="stockMoveType" class="form-label">Tipo de Movimiento</label>
+                            <select id="stockMoveType" class="form-control">
+                                <option value="Ingreso">➕ Ingreso (Sumar Stock)</option>
+                                <option value="Egreso">➖ Egreso (Restar Stock)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="stockMoveQty" class="form-label">Cantidad *</label>
+                            <input type="number" id="stockMoveQty" class="form-control" min="1" step="1" placeholder="Ej: 50">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="stockMoveLot" class="form-label">N.º de Lote</label>
+                            <input type="text" id="stockMoveLot" class="form-control" placeholder="Ej: LOT-2026-01">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="stockMoveDate" class="form-label">Fecha</label>
+                            <input type="date" id="stockMoveDate" class="form-control">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0; grid-column: 1 / -1;">
+                            <label for="stockMoveObs" class="form-label">Observación</label>
+                            <input type="text" id="stockMoveObs" class="form-control" placeholder="Ej: Ingreso de taller / ajuste de inventario...">
+                        </div>
+                    </div>
+                    <div style="margin-top: 12px; display: flex; justify-content: flex-end;">
+                        <button type="button" id="saveStockMoveBtn" class="btn-submit" style="width: auto; padding: 9px 20px;">💾 Guardar Movimiento</button>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 style="margin: 0 0 10px 0; font-size: 0.95rem; font-weight: 800; color: #111827;">📜 Historial Completo de Movimientos</h4>
+                    <div class="table-responsive" style="max-height: 280px; overflow: auto;">
+                        <table class="products-table" style="font-size: 0.83rem;">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Tipo</th>
+                                    <th>Cantidad</th>
+                                    <th>Stock Resultante</th>
+                                    <th>N.º de Lote</th>
+                                    <th>Usuario</th>
+                                    <th>Observación</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stockModalHistoryBody"></tbody>
+                        </table>
                     </div>
                 </div>
             </div>
@@ -5199,12 +5673,18 @@
                         ? 'background: #fff7ed; color: #c2410c; border: 1px solid #fdba74; font-weight: 700;'
                         : '';
                     const catLabel = isTerc ? '🤝 Tercerizados' : (p.category || 'General');
+                    const stockQty = Number(p.stock) || 0;
+                    const lastLot = p.lastLot || (Array.isArray(p.stockHistory) && p.stockHistory.length > 0 ? p.stockHistory[0].lot : '') || 'Sin lote';
                     const tr = document.createElement('tr');
                     tr.innerHTML = `
                         <td><strong>${escapeHTML(p.sku || 'S/C')}</strong></td>
                         <td><strong>${escapeHTML(p.name)}</strong></td>
                         <td><span class="badge-category" style="${catBadgeStyle}">${escapeHTML(catLabel)}</span></td>
                         <td><strong style="color:#15803d;">${formatCurrency(p.price)}</strong></td>
+                        <td>
+                            <div style="font-weight: 800; color: ${stockQty > 0 ? '#111827' : '#991b1b'}; font-size: 0.88rem;">📦 ${stockQty} u.</div>
+                            <div style="font-size: 0.74rem; color: var(--color-text-muted);">🏷️ Lote: <strong>${escapeHTML(lastLot)}</strong></div>
+                        </td>
                         <td style="text-align: center;">
                             <div class="task-dropdown-container">
                                 <button type="button" class="task-dropdown-btn" onclick="toggleTaskDropdown(event, '${p.id}', 'prodDbDropdown_')" title="Acciones para este producto">
@@ -5215,6 +5695,14 @@
                                     <button type="button" class="task-dropdown-item item-advance" data-db-quote-id="${p.id}" onclick="event.stopPropagation(); window.quoteProductAutomatically('${p.id}');" title="Enviar este artículo automáticamente al Cotizador">
                                         <span>📄</span>
                                         <span>Cotizar</span>
+                                    </button>
+                                    <button type="button" class="task-dropdown-item" onclick="event.stopPropagation(); closeAllTaskDropdowns(); window.openProductStockModal('${p.id}', 'Ingreso');" title="Sumar stock y registrar lote">
+                                        <span>➕</span>
+                                        <span>Sumar Stock / Lote</span>
+                                    </button>
+                                    <button type="button" class="task-dropdown-item" onclick="event.stopPropagation(); closeAllTaskDropdowns(); window.openProductStockModal('${p.id}', 'Historial');" title="Ver historial completo y trazabilidad">
+                                        <span>📜</span>
+                                        <span>Historial / Trazabilidad</span>
                                     </button>
                                     <button type="button" class="task-dropdown-item item-edit" data-db-edit-id="${p.id}" onclick="event.stopPropagation(); window.editProductAutomatically('${p.id}');" title="Editar este producto">
                                         <span>✏️</span>
@@ -8007,15 +8495,43 @@
                     sku = generateAutoSKU(category);
                 }
 
+                const stockDeltaEl = document.getElementById('productStockDelta');
+                const lotNumberEl = document.getElementById('productLotNumber');
+                const stockDelta = Math.max(0, parseInt(stockDeltaEl ? stockDeltaEl.value : '0', 10) || 0);
+                const lotNumber = lotNumberEl ? lotNumberEl.value.trim() : '';
+                const currentUserName = (typeof currentLoggedUser !== 'undefined' && currentLoggedUser)
+                    ? (`${currentLoggedUser.firstName || ''} ${currentLoggedUser.lastName || ''}`.trim() || currentLoggedUser.username || 'Usuario')
+                    : 'Sistema';
+
                 if (editingId) {
                     const productIndex = products.findIndex(p => p.id === editingId);
                     if (productIndex !== -1) {
+                        const prevProd = products[productIndex];
+                        const prevStock = Number(prevProd.stock) || 0;
+                        const newTotalStock = prevStock + stockDelta;
+                        const historyArr = Array.isArray(prevProd.stockHistory) ? [...prevProd.stockHistory] : [];
+                        if (stockDelta > 0) {
+                            historyArr.unshift({
+                                id: 'stk_' + Date.now(),
+                                date: new Date().toISOString().split('T')[0],
+                                type: 'Ingreso',
+                                qty: stockDelta,
+                                prevStock: prevStock,
+                                newStock: newTotalStock,
+                                lot: lotNumber || prevProd.lastLot || 'S/L',
+                                user: currentUserName,
+                                obs: 'Sumado al editar producto'
+                            });
+                        }
                         products[productIndex] = {
-                            ...products[productIndex],
+                            ...prevProd,
                             name,
                             category: category || 'Sin categoría',
                             sku: sku,
                             price,
+                            stock: newTotalStock,
+                            lastLot: lotNumber || prevProd.lastLot || '',
+                            stockHistory: historyArr,
                             updatedAt: new Date().toISOString()
                         };
                         saveProducts(products);
@@ -8023,13 +8539,29 @@
                         showSaveNotification('✅ Producto Actualizado', `El artículo "${name}" [${sku}] se actualizó correctamente.`, 'success');
                     }
                 } else {
+                    const initHistory = [];
+                    if (stockDelta > 0 || lotNumber) {
+                        initHistory.unshift({
+                            id: 'stk_' + Date.now(),
+                            date: new Date().toISOString().split('T')[0],
+                            type: 'Ingreso',
+                            qty: stockDelta,
+                            prevStock: 0,
+                            newStock: stockDelta,
+                            lot: lotNumber || 'S/L',
+                            user: currentUserName,
+                            obs: 'Stock inicial al crear producto'
+                        });
+                    }
                     const newProduct = {
                         id: Date.now().toString(),
                         name,
                         category: category || 'Sin categoría',
                         sku: sku,
                         price,
-                        stock: 0,
+                        stock: stockDelta,
+                        lastLot: lotNumber || '',
+                        stockHistory: initHistory,
                         createdAt: new Date().toISOString()
                     };
                     products.push(newProduct);
@@ -8443,10 +8975,12 @@
                         badgeHTML = `<span class="badge-stage" style="background-color:#fef9c3; color:#854d0e; border:1px solid #fde047;">🟡 PRÓXIMO (${formatDateAR(l.followUpDate)})</span>`;
                     }
 
-                    // Buscar última tratativa con seguimiento o detalle
+                    // Buscar última tratativa que coincida con la fecha de próximo contacto (o última con seguimiento)
                     let lastTratativaText = l.notes || '';
                     if (Array.isArray(l.tratativas) && l.tratativas.length > 0) {
-                        const lastWithFollowUp = [...l.tratativas].reverse().find(t => t.proximoContacto) || l.tratativas[l.tratativas.length - 1];
+                        const rev = [...l.tratativas].reverse();
+                        const exactMatch = l.followUpDate ? rev.find(t => t.proximoContacto === l.followUpDate) : null;
+                        const lastWithFollowUp = exactMatch || rev.find(t => t.proximoContacto) || l.tratativas[l.tratativas.length - 1];
                         if (lastWithFollowUp && lastWithFollowUp.detalle) {
                             lastTratativaText = `${lastWithFollowUp.tipo || 'Seguimiento'}: ${lastWithFollowUp.detalle}`;
                         }
@@ -8502,11 +9036,10 @@
                         <td>${item.badgeHTML}</td>
                         <td>
                             <strong>${escapeHTML(lead.clientName)}</strong>
-                            ${summaryNote ? `<div style="font-size:0.8rem; color:var(--color-text-muted); margin-top:2px;">📝 ${escapeHTML(summaryNote.substring(0, 55))}${summaryNote.length > 55 ? '...' : ''}</div>` : ''}
+                            ${summaryNote ? `<div style="font-size:0.8rem; color:var(--color-text-muted); margin-top:3px; white-space:normal; word-break:break-word; line-height:1.4;">📝 ${escapeHTML(summaryNote)}</div>` : ''}
                         </td>
                         <td>
                             <span class="badge-category">${escapeHTML(lead.category)}</span>
-                            <div style="font-size:0.82rem; color:var(--color-text-muted); margin-top:3px;">📱 ${escapeHTML(lead.phone)}</div>
                         </td>
                         <td>
                             <span class="badge-stage ${getStageBadgeClass(lead.stage)}">${escapeHTML(statusLabel)}</span>
@@ -8602,7 +9135,7 @@
             let activeModalLeadId = null;
 
             window.switchFichaInternalView = function(viewMode) {
-                const mode = (viewMode === 'NOTAS' || viewMode === 'TRATATIVAS' || viewMode === 'PRESUPUESTOS') ? viewMode : 'DATOS';
+                const mode = (viewMode === 'NOTAS' || viewMode === 'TRATATIVAS' || viewMode === 'PRESUPUESTOS' || viewMode === 'ENVIO') ? viewMode : 'DATOS';
                 const buttons = document.querySelectorAll('.ficha-nav-btn');
                 buttons.forEach(btn => {
                     if (btn.getAttribute('data-ficha-view') === mode) {
@@ -8616,11 +9149,13 @@
                 const secNotas = document.getElementById('fichaSectionNotas');
                 const secTratativas = document.getElementById('fichaSectionTratativas');
                 const secPresupuestos = document.getElementById('fichaSectionPresupuestos');
+                const secEnvio = document.getElementById('fichaSectionEnvio');
 
                 if (secDatos) secDatos.style.display = mode === 'DATOS' ? 'block' : 'none';
                 if (secNotas) secNotas.style.display = mode === 'NOTAS' ? 'block' : 'none';
                 if (secTratativas) secTratativas.style.display = mode === 'TRATATIVAS' ? 'block' : 'none';
                 if (secPresupuestos) secPresupuestos.style.display = mode === 'PRESUPUESTOS' ? 'block' : 'none';
+                if (secEnvio) secEnvio.style.display = mode === 'ENVIO' ? 'block' : 'none';
             };
 
             function renderFichaExtraPhones(lead) {
@@ -9402,6 +9937,7 @@
                 renderFichaClientNotes(lead);
                 renderFichaTratativas(lead);
                 renderFichaClientBudgets(lead);
+                if (typeof window.populateFichaEnvio === 'function') window.populateFichaEnvio(lead);
                 switchFichaInternalView(initialView);
 
                 taskDetailModal.style.display = 'flex';
@@ -9620,8 +10156,16 @@
             }
 
             // NAVEGACIÓN NATIVA SPA POR SECCIONES
+            let lastNonCostosSection = 'agendaSection';
             function switchSection(targetId) {
                 if (targetId === 'catalogSection') targetId = 'databaseSection';
+                if (targetId === 'costosSection') {
+                    if (typeof window.openCostosFullscreen === 'function') {
+                        window.openCostosFullscreen();
+                    }
+                    return;
+                }
+                lastNonCostosSection = targetId;
                 closeTaskModal();
 
                 try {
@@ -9631,6 +10175,11 @@
                 sidebarLinks.forEach(link => {
                     if (link.getAttribute('data-section') === targetId) {
                         link.classList.add('active');
+                        const parentGroup = link.closest('.sidebar-group');
+                        if (parentGroup && parentGroup.classList.contains('collapsed')) {
+                            parentGroup.classList.remove('collapsed');
+                            if (typeof window.saveSidebarGroupsState === 'function') window.saveSidebarGroupsState();
+                        }
                     } else {
                         link.classList.remove('active');
                     }
@@ -9659,6 +10208,12 @@
                 if (targetId === 'ordersControlSection') {
                     populateOcQuickClientSelect();
                     renderOrdersControl();
+                }
+                if (targetId === 'teamTasksSection' && typeof window.renderTeamTasks === 'function') {
+                    window.renderTeamTasks();
+                }
+                if (targetId === 'teamChatSection' && typeof window.renderTeamChat === 'function') {
+                    window.renderTeamChat();
                 }
                 if (targetId === 'usersSection' && typeof renderUsersSection === 'function') {
                     renderUsersSection();
@@ -12715,6 +13270,748 @@
                     );
                 });
             }
+
+            // ==========================================
+            // 12. ACORDEÓN BARRA LATERAL, COSTOS FULLSCREEN, ENVÍOS, STOCK, TAREAS, CHAT Y NOTIFICACIONES EN VIVO
+            // ==========================================
+            const SIDEBAR_GROUPS_KEY = 'elmundodelbombero_sidebar_groups';
+            const TEAM_TASKS_KEY = 'elmundodelbombero_team_tasks';
+            const TEAM_CHAT_KEY = 'elmundodelbombero_team_chat';
+            const TEAM_ACTIVITY_KEY = 'elmundodelbombero_activity_feed';
+
+            window.saveSidebarGroupsState = function() {
+                try {
+                    const state = {};
+                    document.querySelectorAll('.sidebar-group[data-group]').forEach(g => {
+                        state[g.getAttribute('data-group')] = !g.classList.contains('collapsed');
+                    });
+                    localStorage.setItem(SIDEBAR_GROUPS_KEY, JSON.stringify(state));
+                } catch (e) {}
+            };
+
+            window.toggleSidebarGroup = function(groupName) {
+                const group = document.querySelector(`.sidebar-group[data-group="${groupName}"]`);
+                if (!group) return;
+                group.classList.toggle('collapsed');
+                window.saveSidebarGroupsState();
+            };
+
+            (function restoreSidebarGroupsState() {
+                try {
+                    const raw = localStorage.getItem(SIDEBAR_GROUPS_KEY);
+                    if (!raw) return;
+                    const state = JSON.parse(raw);
+                    Object.keys(state).forEach(groupName => {
+                        const group = document.querySelector(`.sidebar-group[data-group="${groupName}"]`);
+                        if (group) {
+                            if (state[groupName] === false) group.classList.add('collapsed');
+                            else group.classList.remove('collapsed');
+                        }
+                    });
+                } catch (e) {}
+            })();
+
+            // --- COSTOS Y PRECIOS FULLSCREEN + MINIMIZAR / MAXIMIZAR ---
+            const costosOverlay = document.getElementById('costosFullscreenOverlay');
+            const costosDock = document.getElementById('costosMinimizedDock');
+            const costosIframe = document.getElementById('costosIframe');
+            const minimizeCostosBtn = document.getElementById('minimizeCostosBtn');
+            const maximizeCostosBtn = document.getElementById('maximizeCostosBtn');
+            const closeCostosBtn = document.getElementById('closeCostosBtn');
+            const closeCostosDockBtn = document.getElementById('closeCostosDockBtn');
+
+            window.openCostosFullscreen = function() {
+                if (costosIframe && (!costosIframe.getAttribute('src') || costosIframe.getAttribute('src') === 'about:blank')) {
+                    costosIframe.setAttribute('src', costosIframe.getAttribute('data-src'));
+                }
+                if (costosOverlay) costosOverlay.classList.add('open');
+                if (costosDock) costosDock.style.display = 'none';
+            };
+
+            if (minimizeCostosBtn) {
+                minimizeCostosBtn.addEventListener('click', () => {
+                    if (costosOverlay) costosOverlay.classList.remove('open');
+                    if (costosDock) costosDock.style.display = 'inline-flex';
+                });
+            }
+
+            if (maximizeCostosBtn) {
+                maximizeCostosBtn.addEventListener('click', () => {
+                    window.openCostosFullscreen();
+                });
+            }
+
+            function closeCostosCompletely() {
+                if (costosOverlay) costosOverlay.classList.remove('open');
+                if (costosDock) costosDock.style.display = 'none';
+                if (lastNonCostosSection && lastNonCostosSection !== 'costosSection') {
+                    switchSection(lastNonCostosSection);
+                }
+            }
+
+            if (closeCostosBtn) closeCostosBtn.addEventListener('click', closeCostosCompletely);
+            if (closeCostosDockBtn) closeCostosDockBtn.addEventListener('click', closeCostosCompletely);
+
+            // --- PESTAÑA DATOS DE ENVÍO EN FICHA DEL CLIENTE ---
+            const fichaEnvioTransporte = document.getElementById('fichaEnvioTransporte');
+            const fichaEnvioOtroGroup = document.getElementById('fichaEnvioOtroGroup');
+            const fichaEnvioTransporteOtro = document.getElementById('fichaEnvioTransporteOtro');
+            const fichaEnvioDestinatario = document.getElementById('fichaEnvioDestinatario');
+            const fichaEnvioDni = document.getElementById('fichaEnvioDni');
+            const fichaEnvioTelefono = document.getElementById('fichaEnvioTelefono');
+            const fichaEnvioEmail = document.getElementById('fichaEnvioEmail');
+            const fichaEnvioDireccion = document.getElementById('fichaEnvioDireccion');
+            const fichaEnvioBulto = document.getElementById('fichaEnvioBulto');
+            const saveFichaEnvioBtn = document.getElementById('saveFichaEnvioBtn');
+            const fichaEnvioSuccessToast = document.getElementById('fichaEnvioSuccessToast');
+
+            if (fichaEnvioTransporte) {
+                fichaEnvioTransporte.addEventListener('change', () => {
+                    if (fichaEnvioOtroGroup) {
+                        fichaEnvioOtroGroup.style.display = fichaEnvioTransporte.value === 'Otro' ? 'flex' : 'none';
+                    }
+                });
+            }
+
+            window.populateFichaEnvio = function(lead) {
+                const env = (lead && lead.shippingData) ? lead.shippingData : {};
+                if (fichaEnvioTransporte) {
+                    const known = Array.from(fichaEnvioTransporte.options).map(o => o.value);
+                    if (env.transporte && !known.includes(env.transporte)) {
+                        fichaEnvioTransporte.value = 'Otro';
+                        if (fichaEnvioOtroGroup) fichaEnvioOtroGroup.style.display = 'flex';
+                        if (fichaEnvioTransporteOtro) fichaEnvioTransporteOtro.value = env.transporte;
+                    } else {
+                        fichaEnvioTransporte.value = env.transporte || '';
+                        if (fichaEnvioOtroGroup) fichaEnvioOtroGroup.style.display = fichaEnvioTransporte.value === 'Otro' ? 'flex' : 'none';
+                        if (fichaEnvioTransporteOtro) fichaEnvioTransporteOtro.value = env.transporteOtro || '';
+                    }
+                }
+                if (fichaEnvioDestinatario) fichaEnvioDestinatario.value = env.destinatario || '';
+                if (fichaEnvioDni) fichaEnvioDni.value = env.dni || '';
+                if (fichaEnvioTelefono) fichaEnvioTelefono.value = env.telefono || '';
+                if (fichaEnvioEmail) fichaEnvioEmail.value = env.email || '';
+                if (fichaEnvioDireccion) fichaEnvioDireccion.value = env.direccion || '';
+                if (fichaEnvioBulto) fichaEnvioBulto.value = env.bulto || '';
+                if (fichaEnvioSuccessToast) fichaEnvioSuccessToast.style.display = 'none';
+            };
+
+            if (saveFichaEnvioBtn) {
+                saveFichaEnvioBtn.addEventListener('click', () => {
+                    if (!activeModalLeadId) return;
+                    const leads = getLeads();
+                    const idx = leads.findIndex(l => l.id === activeModalLeadId);
+                    if (idx === -1) return;
+
+                    const transpVal = fichaEnvioTransporte ? fichaEnvioTransporte.value : '';
+                    const shippingData = {
+                        transporte: transpVal === 'Otro' && fichaEnvioTransporteOtro && fichaEnvioTransporteOtro.value.trim()
+                            ? fichaEnvioTransporteOtro.value.trim()
+                            : transpVal,
+                        transporteOtro: fichaEnvioTransporteOtro ? fichaEnvioTransporteOtro.value.trim() : '',
+                        destinatario: fichaEnvioDestinatario ? fichaEnvioDestinatario.value.trim() : '',
+                        dni: fichaEnvioDni ? fichaEnvioDni.value.trim() : '',
+                        telefono: fichaEnvioTelefono ? fichaEnvioTelefono.value.trim() : '',
+                        email: fichaEnvioEmail ? fichaEnvioEmail.value.trim() : '',
+                        direccion: fichaEnvioDireccion ? fichaEnvioDireccion.value.trim() : '',
+                        bulto: fichaEnvioBulto ? fichaEnvioBulto.value.trim() : '',
+                        updatedAt: new Date().toISOString()
+                    };
+
+                    leads[idx].shippingData = shippingData;
+                    leads[idx].updatedAt = new Date().toISOString();
+                    saveLeads(leads);
+                    renderClientsDatabase();
+                    if (fichaEnvioSuccessToast) {
+                        fichaEnvioSuccessToast.style.display = 'block';
+                        setTimeout(() => { fichaEnvioSuccessToast.style.display = 'none'; }, 3000);
+                    }
+                    showSaveNotification('🚚 Datos de Envío Guardados', `Se guardaron los datos de envío de "${leads[idx].clientName}".`, 'success');
+                });
+            }
+
+            // --- MODAL TRAZABILIDAD E HISTORIAL DE STOCK EN PRODUCTOS ---
+            const productStockModal = document.getElementById('productStockModal');
+            const closeProductStockModalBtn = document.getElementById('closeProductStockModalBtn');
+            const stockModalProductTitle = document.getElementById('stockModalProductTitle');
+            const stockModalLivePreview = document.getElementById('stockModalLivePreview');
+            const stockMoveType = document.getElementById('stockMoveType');
+            const stockMoveQty = document.getElementById('stockMoveQty');
+            const stockMoveLot = document.getElementById('stockMoveLot');
+            const stockMoveDate = document.getElementById('stockMoveDate');
+            const stockMoveObs = document.getElementById('stockMoveObs');
+            const saveStockMoveBtn = document.getElementById('saveStockMoveBtn');
+            const stockModalHistoryBody = document.getElementById('stockModalHistoryBody');
+            let activeStockModalProdId = null;
+
+            function updateStockModalLivePreview() {
+                if (!activeStockModalProdId || !stockModalLivePreview) return;
+                const p = getProducts().find(item => String(item.id) === String(activeStockModalProdId));
+                if (!p) return;
+                const current = Number(p.stock) || 0;
+                const qty = Math.max(0, parseInt(stockMoveQty ? stockMoveQty.value : '0', 10) || 0);
+                const isIngreso = !stockMoveType || stockMoveType.value === 'Ingreso';
+                const total = isIngreso ? current + qty : Math.max(0, current - qty);
+                const op = isIngreso ? '+' : '-';
+                stockModalLivePreview.textContent = `Stock actual: ${current} ${op} ${qty} = ${total}`;
+            }
+
+            function renderStockModalHistory(prod) {
+                if (!stockModalHistoryBody) return;
+                const hist = Array.isArray(prod.stockHistory) ? prod.stockHistory : [];
+                if (hist.length === 0) {
+                    stockModalHistoryBody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#64748b; padding:16px;">Sin movimientos de stock registrados aún.</td></tr>';
+                    return;
+                }
+                stockModalHistoryBody.innerHTML = hist.map(h => `
+                    <tr>
+                        <td>${escapeHTML(h.date || '')}</td>
+                        <td><span class="badge-stage" style="background:${h.type === 'Ingreso' ? '#dcfce7' : '#fee2e2'}; color:${h.type === 'Ingreso' ? '#166534' : '#b91c1c'};">${escapeHTML(h.type || 'Ingreso')}</span></td>
+                        <td><strong>${h.type === 'Egreso' ? '-' : '+'}${Number(h.qty) || 0}</strong></td>
+                        <td><strong>${Number(h.prevStock) || 0} → ${Number(h.newStock) || 0}</strong></td>
+                        <td><strong>${escapeHTML(h.lot || 'S/L')}</strong></td>
+                        <td>${escapeHTML(h.user || 'Sistema')}</td>
+                        <td>${escapeHTML(h.obs || '')}</td>
+                    </tr>
+                `).join('');
+            }
+
+            window.openProductStockModal = function(prodId, mode) {
+                const p = getProducts().find(item => String(item.id) === String(prodId));
+                if (!p || !productStockModal) return;
+                activeStockModalProdId = prodId;
+                if (stockModalProductTitle) stockModalProductTitle.textContent = `${p.name} [${p.sku || 'S/C'}]`;
+                if (stockMoveType) stockMoveType.value = 'Ingreso';
+                if (stockMoveQty) stockMoveQty.value = '';
+                if (stockMoveLot) stockMoveLot.value = p.lastLot || '';
+                if (stockMoveDate) stockMoveDate.value = new Date().toISOString().split('T')[0];
+                if (stockMoveObs) stockMoveObs.value = '';
+                updateStockModalLivePreview();
+                renderStockModalHistory(p);
+                productStockModal.style.display = 'flex';
+                if (mode === 'Ingreso' && stockMoveQty) setTimeout(() => stockMoveQty.focus(), 60);
+            };
+
+            if (closeProductStockModalBtn && productStockModal) {
+                closeProductStockModalBtn.addEventListener('click', () => {
+                    productStockModal.style.display = 'none';
+                    activeStockModalProdId = null;
+                });
+            }
+            if (stockMoveType) stockMoveType.addEventListener('change', updateStockModalLivePreview);
+            if (stockMoveQty) stockMoveQty.addEventListener('input', updateStockModalLivePreview);
+
+            if (saveStockMoveBtn) {
+                saveStockMoveBtn.addEventListener('click', () => {
+                    if (!activeStockModalProdId) return;
+                    const products = getProducts();
+                    const idx = products.findIndex(p => String(p.id) === String(activeStockModalProdId));
+                    if (idx === -1) return;
+
+                    const qty = parseInt(stockMoveQty ? stockMoveQty.value : '0', 10) || 0;
+                    if (qty <= 0) {
+                        alert('Ingresá una cantidad mayor a 0.');
+                        if (stockMoveQty) stockMoveQty.focus();
+                        return;
+                    }
+
+                    const type = stockMoveType ? stockMoveType.value : 'Ingreso';
+                    const prevStock = Number(products[idx].stock) || 0;
+                    const newStock = type === 'Ingreso' ? prevStock + qty : Math.max(0, prevStock - qty);
+                    const lot = (stockMoveLot ? stockMoveLot.value.trim() : '') || products[idx].lastLot || 'S/L';
+                    const date = (stockMoveDate ? stockMoveDate.value : '') || new Date().toISOString().split('T')[0];
+                    const obs = stockMoveObs ? stockMoveObs.value.trim() : '';
+                    const userName = currentLoggedUser
+                        ? (`${currentLoggedUser.firstName || ''} ${currentLoggedUser.lastName || ''}`.trim() || currentLoggedUser.username)
+                        : 'Sistema';
+
+                    const hist = Array.isArray(products[idx].stockHistory) ? [...products[idx].stockHistory] : [];
+                    hist.unshift({
+                        id: 'stk_' + Date.now(),
+                        date,
+                        type,
+                        qty,
+                        prevStock,
+                        newStock,
+                        lot,
+                        user: userName,
+                        obs
+                    });
+
+                    products[idx] = {
+                        ...products[idx],
+                        stock: newStock,
+                        lastLot: lot,
+                        stockHistory: hist,
+                        updatedAt: new Date().toISOString()
+                    };
+                    saveProducts(products);
+                    renderDatabase();
+                    renderProducts();
+                    renderStockControl();
+                    renderStockIndumentariaSection();
+                    renderStockModalHistory(products[idx]);
+                    if (stockMoveQty) stockMoveQty.value = '';
+                    if (stockMoveObs) stockMoveObs.value = '';
+                    updateStockModalLivePreview();
+                    showSaveNotification('📦 Stock Actualizado', `${products[idx].name}: ${prevStock} → ${newStock} (Lote ${lot})`, 'success');
+                });
+            }
+
+            // --- NOTIFICACIONES EN VIVO, SONIDO SUAVE Y SINCRONIZACIÓN CADA 3 SEGUNDOS ---
+            const topNotifBellBtn = document.getElementById('topNotifBellBtn');
+            const topNotifBadge = document.getElementById('topNotifBadge');
+            const topNotifDropdown = document.getElementById('topNotifDropdown');
+            const topNotifList = document.getElementById('topNotifList');
+            const clearTopNotifsBtn = document.getElementById('clearTopNotifsBtn');
+            const topQuickChatBtn = document.getElementById('topQuickChatBtn');
+            const topChatUnreadBadge = document.getElementById('topChatUnreadBadge');
+            let lastSeenActivityTimestamp = localStorage.getItem('elmundodelbombero_last_notif_seen') || '';
+            let lastKnownChatCount = -1;
+
+            function playSoftNotifSound() {
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    const ctx = new AudioCtx();
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(660, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.12);
+                    gain.gain.setValueAtTime(0.06, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.26);
+                } catch (e) {}
+            }
+
+            function getActivityFeed() {
+                try {
+                    const raw = localStorage.getItem(TEAM_ACTIVITY_KEY);
+                    return raw ? JSON.parse(raw) : [];
+                } catch (e) { return []; }
+            }
+
+            function pushActivityEvent(title, detail) {
+                const feed = getActivityFeed();
+                const author = currentLoggedUser
+                    ? (`${currentLoggedUser.firstName || ''} ${currentLoggedUser.lastName || ''}`.trim() || currentLoggedUser.username)
+                    : 'Equipo';
+                const ev = {
+                    id: 'act_' + Date.now() + '_' + Math.random().toString(36).substring(2, 5),
+                    author,
+                    authorUsername: currentLoggedUser ? currentLoggedUser.username : '',
+                    title,
+                    detail,
+                    createdAt: new Date().toISOString()
+                };
+                feed.unshift(ev);
+                const trimmed = feed.slice(0, 40);
+                try { localStorage.setItem(TEAM_ACTIVITY_KEY, JSON.stringify(trimmed)); } catch (e) {}
+                pushStateToServerDatabase({ [TEAM_ACTIVITY_KEY]: trimmed });
+                lastSeenActivityTimestamp = ev.createdAt;
+                try { localStorage.setItem('elmundodelbombero_last_notif_seen', lastSeenActivityTimestamp); } catch (e) {}
+                renderNotificationCenter();
+            }
+
+            function renderNotificationCenter() {
+                const feed = getActivityFeed();
+                const unread = feed.filter(f => !lastSeenActivityTimestamp || f.createdAt > lastSeenActivityTimestamp);
+                if (topNotifBadge) {
+                    topNotifBadge.textContent = unread.length;
+                    topNotifBadge.style.display = unread.length > 0 ? 'inline-block' : 'none';
+                }
+                if (topNotifList) {
+                    if (feed.length === 0) {
+                        topNotifList.innerHTML = '<div style="color:#64748b; text-align:center; padding:12px;">Sin notificaciones nuevas.</div>';
+                    } else {
+                        topNotifList.innerHTML = feed.slice(0, 20).map(f => {
+                            const isNew = !lastSeenActivityTimestamp || f.createdAt > lastSeenActivityTimestamp;
+                            const timeLabel = new Date(f.createdAt).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+                            return `
+                                <div style="padding:8px 10px; border-radius:8px; background:${isNew ? '#fff5f2' : '#f8fafc'}; border:1px solid ${isNew ? '#fed7aa' : '#e2e8f0'};">
+                                    <div style="display:flex; justify-content:space-between; gap:6px; font-size:0.75rem; font-weight:800; color:#111827;">
+                                        <span>${escapeHTML(f.title)}</span>
+                                        <span style="color:#64748b; font-weight:600;">${escapeHTML(timeLabel)}</span>
+                                    </div>
+                                    <div style="font-size:0.76rem; color:#475569; margin-top:2px;">${escapeHTML(f.author)}: ${escapeHTML(f.detail)}</div>
+                                </div>
+                            `;
+                        }).join('');
+                    }
+                }
+            }
+
+            if (topNotifBellBtn && topNotifDropdown) {
+                topNotifBellBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isOpen = topNotifDropdown.style.display === 'block';
+                    topNotifDropdown.style.display = isOpen ? 'none' : 'block';
+                    if (!isOpen) renderNotificationCenter();
+                });
+                document.addEventListener('click', (e) => {
+                    if (!topNotifDropdown.contains(e.target) && e.target !== topNotifBellBtn) {
+                        topNotifDropdown.style.display = 'none';
+                    }
+                });
+            }
+
+            if (clearTopNotifsBtn) {
+                clearTopNotifsBtn.addEventListener('click', () => {
+                    const feed = getActivityFeed();
+                    lastSeenActivityTimestamp = feed[0] ? feed[0].createdAt : new Date().toISOString();
+                    try { localStorage.setItem('elmundodelbombero_last_notif_seen', lastSeenActivityTimestamp); } catch (e) {}
+                    renderNotificationCenter();
+                });
+            }
+
+            if (topQuickChatBtn) {
+                topQuickChatBtn.addEventListener('click', () => switchSection('teamChatSection'));
+            }
+
+            // --- TAREAS DEL EQUIPO ---
+            const teamTaskForm = document.getElementById('teamTaskForm');
+            const teamTaskEditId = document.getElementById('teamTaskEditId');
+            const teamTaskTitle = document.getElementById('teamTaskTitle');
+            const teamTaskAssignee = document.getElementById('teamTaskAssignee');
+            const teamTaskPriority = document.getElementById('teamTaskPriority');
+            const teamTaskStatus = document.getElementById('teamTaskStatus');
+            const teamTaskDueDate = document.getElementById('teamTaskDueDate');
+            const teamTaskDesc = document.getElementById('teamTaskDesc');
+            const teamTaskCancelBtn = document.getElementById('teamTaskCancelBtn');
+            const teamTaskFilterStatus = document.getElementById('teamTaskFilterStatus');
+            const teamTaskFilterAssignee = document.getElementById('teamTaskFilterAssignee');
+            const teamTasksTableBody = document.getElementById('teamTasksTableBody');
+            const teamTasksEmptyState = document.getElementById('teamTasksEmptyState');
+
+            function getTeamTasks() {
+                try {
+                    const raw = localStorage.getItem(TEAM_TASKS_KEY);
+                    return raw ? JSON.parse(raw) : [];
+                } catch (e) { return []; }
+            }
+
+            function saveTeamTasks(tasks) {
+                try { localStorage.setItem(TEAM_TASKS_KEY, JSON.stringify(tasks)); } catch (e) {}
+                pushStateToServerDatabase({ [TEAM_TASKS_KEY]: tasks });
+            }
+
+            function populateTeamTaskAssignees() {
+                const users = typeof getUsers === 'function' ? getUsers() : [];
+                if (teamTaskAssignee) {
+                    const prev = teamTaskAssignee.value || 'ALL';
+                    teamTaskAssignee.innerHTML = '<option value="ALL">👥 Todo el Equipo</option>' +
+                        users.map(u => {
+                            const full = `${u.firstName || ''} ${u.lastName || ''}`.trim() || u.username;
+                            return `<option value="${escapeHTML(u.username)}">👤 ${escapeHTML(full)}</option>`;
+                        }).join('');
+                    teamTaskAssignee.value = Array.from(teamTaskAssignee.options).some(o => o.value === prev) ? prev : 'ALL';
+                }
+            }
+
+            window.renderTeamTasks = function() {
+                populateTeamTaskAssignees();
+                const tasks = getTeamTasks();
+                const statusFilter = teamTaskFilterStatus ? teamTaskFilterStatus.value : 'ALL';
+                const assigneeFilter = teamTaskFilterAssignee ? teamTaskFilterAssignee.value : 'ALL_FILTER';
+                const myUser = currentLoggedUser ? currentLoggedUser.username : '';
+
+                const pendCount = tasks.filter(t => t.status === 'Pendiente').length;
+                const progCount = tasks.filter(t => t.status === 'En Proceso').length;
+                const doneCount = tasks.filter(t => t.status === 'Completada').length;
+                const cPend = document.getElementById('teamTasksCountPending');
+                const cProg = document.getElementById('teamTasksCountProgress');
+                const cDone = document.getElementById('teamTasksCountDone');
+                if (cPend) cPend.textContent = `${pendCount} Pendientes`;
+                if (cProg) cProg.textContent = `${progCount} En Proceso`;
+                if (cDone) cDone.textContent = `${doneCount} Completadas`;
+
+                const filtered = tasks.filter(t => {
+                    const okStatus = statusFilter === 'ALL' || t.status === statusFilter;
+                    const okAssignee = assigneeFilter === 'ALL_FILTER' || t.assignee === 'ALL' || (myUser && t.assignee === myUser);
+                    return okStatus && okAssignee;
+                });
+
+                if (!teamTasksTableBody) return;
+                teamTasksTableBody.innerHTML = '';
+                if (filtered.length === 0) {
+                    if (teamTasksEmptyState) teamTasksEmptyState.style.display = 'block';
+                    return;
+                }
+                if (teamTasksEmptyState) teamTasksEmptyState.style.display = 'none';
+
+                filtered.forEach(t => {
+                    const prioStyle = t.priority === 'Alta'
+                        ? 'background:#fee2e2; color:#b91c1c;'
+                        : (t.priority === 'Media' ? 'background:#fef9c3; color:#854d0e;' : 'background:#dcfce7; color:#166534;');
+                    const statusStyle = t.status === 'Completada'
+                        ? 'background:#dcfce7; color:#166534;'
+                        : (t.status === 'En Proceso' ? 'background:#ffedd5; color:#c2410c;' : 'background:#f1f5f9; color:#334155;');
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><span class="badge-stage" style="${prioStyle}">${escapeHTML(t.priority || 'Media')}</span></td>
+                        <td>
+                            <strong>${escapeHTML(t.title)}</strong>
+                            ${t.desc ? `<div style="font-size:0.78rem; color:var(--color-text-muted); margin-top:2px;">${escapeHTML(t.desc)}</div>` : ''}
+                        </td>
+                        <td><strong>${t.assignee === 'ALL' ? '👥 Todo el Equipo' : escapeHTML(t.assigneeLabel || t.assignee)}</strong></td>
+                        <td>${t.dueDate ? escapeHTML(formatDateAR(t.dueDate)) : 'Sin límite'}</td>
+                        <td><span class="badge-stage" style="${statusStyle}">${escapeHTML(t.status || 'Pendiente')}</span></td>
+                        <td style="text-align: center;">
+                            <div style="display:flex; gap:6px; justify-content:center;">
+                                <button type="button" class="btn-edit" onclick="window.toggleTeamTaskDone('${t.id}')" title="Cambiar estado">${t.status === 'Completada' ? '↩️' : '✅'}</button>
+                                <button type="button" class="btn-edit" onclick="window.editTeamTask('${t.id}')" title="Editar">✏️</button>
+                                <button type="button" class="btn-delete" onclick="window.deleteTeamTask('${t.id}')" title="Eliminar">✕</button>
+                            </div>
+                        </td>
+                    `;
+                    teamTasksTableBody.appendChild(tr);
+                });
+            };
+
+            window.toggleTeamTaskDone = function(id) {
+                const tasks = getTeamTasks();
+                const idx = tasks.findIndex(t => t.id === id);
+                if (idx === -1) return;
+                tasks[idx].status = tasks[idx].status === 'Completada' ? 'Pendiente' : 'Completada';
+                saveTeamTasks(tasks);
+                pushActivityEvent('✅ Tarea actualizada', `"${tasks[idx].title}" → ${tasks[idx].status}`);
+                window.renderTeamTasks();
+            };
+
+            window.editTeamTask = function(id) {
+                const t = getTeamTasks().find(item => item.id === id);
+                if (!t) return;
+                if (teamTaskEditId) teamTaskEditId.value = t.id;
+                if (teamTaskTitle) teamTaskTitle.value = t.title || '';
+                if (teamTaskAssignee) teamTaskAssignee.value = t.assignee || 'ALL';
+                if (teamTaskPriority) teamTaskPriority.value = t.priority || 'Media';
+                if (teamTaskStatus) teamTaskStatus.value = t.status || 'Pendiente';
+                if (teamTaskDueDate) teamTaskDueDate.value = t.dueDate || '';
+                if (teamTaskDesc) teamTaskDesc.value = t.desc || '';
+                if (teamTaskCancelBtn) teamTaskCancelBtn.style.display = 'inline-flex';
+            };
+
+            window.deleteTeamTask = function(id) {
+                const tasks = getTeamTasks();
+                const idx = tasks.findIndex(t => t.id === id);
+                if (idx === -1) return;
+                const title = tasks[idx].title;
+                tasks.splice(idx, 1);
+                saveTeamTasks(tasks);
+                pushActivityEvent('🗑️ Tarea eliminada', title);
+                window.renderTeamTasks();
+            };
+
+            if (teamTaskCancelBtn) {
+                teamTaskCancelBtn.addEventListener('click', () => {
+                    if (teamTaskForm) teamTaskForm.reset();
+                    if (teamTaskEditId) teamTaskEditId.value = '';
+                    teamTaskCancelBtn.style.display = 'none';
+                });
+            }
+
+            if (teamTaskForm) {
+                teamTaskForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const title = teamTaskTitle ? teamTaskTitle.value.trim() : '';
+                    if (!title) { alert('Ingresá el título de la tarea.'); return; }
+                    const tasks = getTeamTasks();
+                    const editId = teamTaskEditId ? teamTaskEditId.value : '';
+                    const assigneeVal = teamTaskAssignee ? teamTaskAssignee.value : 'ALL';
+                    const assigneeLabel = teamTaskAssignee && teamTaskAssignee.selectedIndex >= 0
+                        ? teamTaskAssignee.options[teamTaskAssignee.selectedIndex].text.replace(/^👤\s*/, '')
+                        : 'Todo el Equipo';
+
+                    const taskObj = {
+                        id: editId || ('task_' + Date.now()),
+                        title,
+                        assignee: assigneeVal,
+                        assigneeLabel,
+                        priority: teamTaskPriority ? teamTaskPriority.value : 'Media',
+                        status: teamTaskStatus ? teamTaskStatus.value : 'Pendiente',
+                        dueDate: teamTaskDueDate ? teamTaskDueDate.value : '',
+                        desc: teamTaskDesc ? teamTaskDesc.value.trim() : '',
+                        updatedAt: new Date().toISOString()
+                    };
+
+                    if (editId) {
+                        const idx = tasks.findIndex(t => t.id === editId);
+                        if (idx !== -1) tasks[idx] = { ...tasks[idx], ...taskObj };
+                    } else {
+                        tasks.unshift(taskObj);
+                    }
+                    saveTeamTasks(tasks);
+                    pushActivityEvent(editId ? '✏️ Tarea editada' : '✅ Nueva tarea asignada', `${title} (${assigneeLabel})`);
+                    teamTaskForm.reset();
+                    if (teamTaskEditId) teamTaskEditId.value = '';
+                    if (teamTaskCancelBtn) teamTaskCancelBtn.style.display = 'none';
+                    window.renderTeamTasks();
+                });
+            }
+            if (teamTaskFilterStatus) teamTaskFilterStatus.addEventListener('change', window.renderTeamTasks);
+            if (teamTaskFilterAssignee) teamTaskFilterAssignee.addEventListener('change', window.renderTeamTasks);
+
+            // --- CHAT INTERNO DEL EQUIPO ---
+            const teamChatChannelsList = document.getElementById('teamChatChannelsList');
+            const teamChatHeaderTitle = document.getElementById('teamChatHeaderTitle');
+            const teamChatMessagesBox = document.getElementById('teamChatMessagesBox');
+            const teamChatSendForm = document.getElementById('teamChatSendForm');
+            const teamChatMessageInput = document.getElementById('teamChatMessageInput');
+            let activeChatChannel = 'GENERAL';
+
+            function getTeamChat() {
+                try {
+                    const raw = localStorage.getItem(TEAM_CHAT_KEY);
+                    return raw ? JSON.parse(raw) : [];
+                } catch (e) { return []; }
+            }
+
+            function saveTeamChat(msgs) {
+                const trimmed = msgs.slice(-250);
+                try { localStorage.setItem(TEAM_CHAT_KEY, JSON.stringify(trimmed)); } catch (e) {}
+                pushStateToServerDatabase({ [TEAM_CHAT_KEY]: trimmed });
+            }
+
+            function getPrivateChannelId(u1, u2) {
+                return 'DM:' + [String(u1).toLowerCase(), String(u2).toLowerCase()].sort().join('::');
+            }
+
+            window.renderTeamChat = function() {
+                const users = typeof getUsers === 'function' ? getUsers() : [];
+                const myUsername = currentLoggedUser ? String(currentLoggedUser.username || '').toLowerCase() : '';
+
+                if (teamChatChannelsList) {
+                    const channels = [{ id: 'GENERAL', label: '📢 Canal General (Equipo)' }];
+                    users.forEach(u => {
+                        const uname = String(u.username || '').toLowerCase();
+                        if (!uname || uname === myUsername) return;
+                        const full = `${u.firstName || ''} ${u.lastName || ''}`.trim() || u.username;
+                        channels.push({ id: getPrivateChannelId(myUsername || 'anon', uname), label: `👤 ${full}` });
+                    });
+
+                    teamChatChannelsList.innerHTML = channels.map(ch => {
+                        const isActive = activeChatChannel === ch.id;
+                        return `
+                            <button type="button" onclick="window.selectTeamChatChannel('${escapeHTML(ch.id)}', '${escapeHTML(ch.label)}')"
+                                style="text-align:left; padding:9px 12px; border-radius:8px; border:1px solid ${isActive ? '#F3542C' : '#e2e8f0'}; background:${isActive ? '#fff5f2' : '#ffffff'}; color:${isActive ? '#d9411b' : '#111827'}; font-weight:${isActive ? '800' : '600'}; font-size:0.84rem; cursor:pointer;">
+                                ${escapeHTML(ch.label)}
+                            </button>
+                        `;
+                    }).join('');
+                }
+
+                const msgs = getTeamChat().filter(m => (m.channel || 'GENERAL') === activeChatChannel);
+                if (teamChatMessagesBox) {
+                    if (msgs.length === 0) {
+                        teamChatMessagesBox.innerHTML = '<div style="text-align:center; color:#64748b; font-size:0.84rem; padding:24px;">No hay mensajes en este canal todavía. ¡Escribí el primero!</div>';
+                    } else {
+                        teamChatMessagesBox.innerHTML = msgs.map(m => {
+                            const isMine = myUsername && String(m.authorUsername || '').toLowerCase() === myUsername;
+                            const timeStr = m.createdAt ? new Date(m.createdAt).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }) : '';
+                            return `
+                                <div style="align-self:${isMine ? 'flex-end' : 'flex-start'}; max-width:78%; background:${isMine ? '#fff5f2' : '#ffffff'}; border:1px solid ${isMine ? '#fdba74' : '#e2e8f0'}; border-radius:12px; padding:8px 12px;">
+                                    <div style="font-size:0.72rem; font-weight:800; color:${isMine ? '#d9411b' : '#111827'}; margin-bottom:2px;">
+                                        ${escapeHTML(m.author || 'Usuario')} <span style="color:#64748b; font-weight:500; margin-left:6px;">${escapeHTML(timeStr)}</span>
+                                    </div>
+                                    <div style="font-size:0.86rem; color:#111827; word-break:break-word;">${escapeHTML(m.text || '')}</div>
+                                </div>
+                            `;
+                        }).join('');
+                        teamChatMessagesBox.scrollTop = teamChatMessagesBox.scrollHeight;
+                    }
+                }
+            };
+
+            window.selectTeamChatChannel = function(channelId, label) {
+                activeChatChannel = channelId;
+                if (teamChatHeaderTitle) teamChatHeaderTitle.textContent = label;
+                window.renderTeamChat();
+            };
+
+            if (teamChatSendForm) {
+                teamChatSendForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const text = teamChatMessageInput ? teamChatMessageInput.value.trim() : '';
+                    if (!text) return;
+                    const msgs = getTeamChat();
+                    const author = currentLoggedUser
+                        ? (`${currentLoggedUser.firstName || ''} ${currentLoggedUser.lastName || ''}`.trim() || currentLoggedUser.username)
+                        : 'Usuario';
+                    msgs.push({
+                        id: 'msg_' + Date.now(),
+                        channel: activeChatChannel,
+                        author,
+                        authorUsername: currentLoggedUser ? currentLoggedUser.username : '',
+                        text,
+                        createdAt: new Date().toISOString()
+                    });
+                    saveTeamChat(msgs);
+                    pushActivityEvent('💬 Nuevo mensaje en Chat', text.substring(0, 60));
+                    if (teamChatMessageInput) teamChatMessageInput.value = '';
+                    window.renderTeamChat();
+                });
+            }
+
+            // Polling continuo cada 3 segundos contra /api/state para sincronización en vivo
+            setInterval(async () => {
+                if (!canUseServerApi()) return;
+                try {
+                    const prevFeed = getActivityFeed();
+                    const prevTopId = prevFeed[0] ? prevFeed[0].id : '';
+                    const prevChatLen = getTeamChat().length;
+
+                    const res = await fetch('/api/state', { cache: 'no-store' });
+                    if (!res.ok) return;
+                    const payload = await res.json();
+                    if (!payload || !payload.ok || !payload.data) return;
+
+                    isApplyingRemoteState = true;
+                    Object.keys(payload.data).forEach(k => {
+                        if (payload.data[k] !== undefined && payload.data[k] !== null) {
+                            localStorage.setItem(k, typeof payload.data[k] === 'string' ? payload.data[k] : JSON.stringify(payload.data[k]));
+                        }
+                    });
+                    isApplyingRemoteState = false;
+
+                    const newFeed = getActivityFeed();
+                    const newTop = newFeed[0];
+                    const myUsername = currentLoggedUser ? String(currentLoggedUser.username || '').toLowerCase() : '';
+                    if (newTop && newTop.id !== prevTopId && String(newTop.authorUsername || '').toLowerCase() !== myUsername) {
+                        playSoftNotifSound();
+                        showSaveNotification(newTop.title, `${newTop.author}: ${newTop.detail}`, 'success');
+                    }
+
+                    const newChatLen = getTeamChat().length;
+                    if (lastKnownChatCount !== -1 && newChatLen > prevChatLen && topChatUnreadBadge) {
+                        const chatSec = document.getElementById('teamChatSection');
+                        if (!chatSec || !chatSec.classList.contains('active-section')) {
+                            const curr = parseInt(topChatUnreadBadge.textContent || '0', 10) || 0;
+                            topChatUnreadBadge.textContent = curr + (newChatLen - prevChatLen);
+                            topChatUnreadBadge.style.display = 'inline-block';
+                        }
+                    }
+                    lastKnownChatCount = newChatLen;
+
+                    renderNotificationCenter();
+                    const tasksSec = document.getElementById('teamTasksSection');
+                    if (tasksSec && tasksSec.classList.contains('active-section')) window.renderTeamTasks();
+                    const chatSec = document.getElementById('teamChatSection');
+                    if (chatSec && chatSec.classList.contains('active-section')) {
+                        if (topChatUnreadBadge) {
+                            topChatUnreadBadge.textContent = '0';
+                            topChatUnreadBadge.style.display = 'none';
+                        }
+                        window.renderTeamChat();
+                    }
+                } catch (e) {}
+            }, 3000);
+
+            renderNotificationCenter();
 
             // CARGA INICIAL COMPLETA DE TODAS LAS SECCIONES Y PANTALLA PRINCIPAL EN AGENDA
             checkAndSeedSampleData();
