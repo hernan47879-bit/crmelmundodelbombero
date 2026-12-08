@@ -209,6 +209,11 @@ app.post('/api/change-master-password', async (req, res) => {
   }
 });
 
+// Evitar fallback HTML si falta algún archivo estático de /op
+app.use('/op', (_req, res) => {
+  res.status(404).send('Falta subir la carpeta /public/op al repositorio.');
+});
+
 // Cualquier otra ruta devuelve el frontend principal
 app.get('*', (_req, res) => {
   res.sendFile(fs.existsSync(publicIndex) ? publicIndex : rootFallbackHtml);
