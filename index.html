@@ -1002,39 +1002,6 @@
             box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
         }
 
-        /* Pantalla completa para Órdenes de Producción */
-        #opFullscreenOverlay {
-            position: fixed;
-            inset: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 95000;
-            background: #ffffff;
-            display: none;
-            flex-direction: column;
-        }
-
-        #opFullscreenOverlay.open {
-            display: flex;
-            animation: sectionFadeIn 0.2s ease-out;
-        }
-
-        #opMinimizedDock {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 95002;
-            background: linear-gradient(135deg, #09090b 0%, #1c1917 100%);
-            color: #ffffff;
-            border: 1.5px solid #2563eb;
-            border-radius: 999px;
-            padding: 8px 14px;
-            display: none;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-        }
-
         .task-dropdown-item {
             display: flex;
             align-items: center;
@@ -1762,10 +1729,6 @@
                                 <span class="sidebar-icon">💰</span>
                                 <span>Costos y Precios</span>
                             </a>
-                            <a href="#opSection" class="sidebar-link" data-section="opSection">
-                                <span class="sidebar-icon">🏭</span>
-                                <span>Órdenes de Producción</span>
-                            </a>
                         </div>
                     </div>
 
@@ -1894,7 +1857,7 @@
                 <div id="globalClientSearchContainer" style="position: relative; width: 380px; max-width: 100%; margin-left: auto;">
                     <div style="position: relative; display: flex; align-items: center;">
                         <span style="position: absolute; left: 14px; font-size: 0.92rem; pointer-events: none; opacity: 0.7;">🔍</span>
-                        <input type="text" id="globalClientSearchInput" class="form-control" placeholder="Buscar cliente, club o teléfono..." autocomplete="off" style="padding: 9px 34px 9px 38px; font-size: 0.86rem; border: 1.5px solid #cbd5e1; border-radius: 999px; background-color: #f8fafc;">
+                        <input type="text" id="globalClientSearchInput" class="form-control" placeholder="Buscar cuartel, empresa, organismo o teléfono..." autocomplete="off" style="padding: 9px 34px 9px 38px; font-size: 0.86rem; border: 1.5px solid #cbd5e1; border-radius: 999px; background-color: #f8fafc;">
                         <button type="button" id="clearGlobalClientSearchBtn" title="Limpiar búsqueda" style="display: none; position: absolute; right: 12px; background: none; border: none; color: var(--color-text-muted); cursor: pointer; font-size: 0.9rem; font-weight: bold;">✕</button>
                     </div>
                     <!-- MENÚ DESPLEGABLE DE RESULTADOS DE CLIENTES -->
@@ -2059,7 +2022,7 @@
                     <div class="form-row-3">
                         <div class="form-group">
                             <label for="bClientName" class="form-label">Cliente / Institución *</label>
-                            <input type="text" id="bClientName" class="form-control" placeholder="Ej: Colegio San José / Club Central">
+                            <input type="text" id="bClientName" class="form-control" placeholder="Ej: Cuartel Bomberos Voluntarios / Brigada Industrial">
                         </div>
                         <div class="form-group">
                             <label for="bContact" class="form-label">Contacto</label>
@@ -2144,27 +2107,27 @@
                             <div class="form-group flex-grow-2" style="min-width: 240px;">
                                 <label for="bItemQuickSelect" class="form-label">📋 Lista de Productos (Propios y Tercerizados)</label>
                                 <select id="bItemQuickSelect" class="form-control" style="font-weight: 600; border: 1.5px solid #F3542C; background-color: #f8fafc;">
-                                    <option value="">-- Elegir prenda o producto tercerizado --</option>
+                                    <option value="">-- Elegir artículo o producto tercerizado --</option>
                                 </select>
                             </div>
 
-                            <!-- MENÚ BUSCADOR AUTOCOMPLETAR (EJ: ESCRIBIR "CAMISETA" O "TER-001") -->
+                            <!-- MENÚ BUSCADOR AUTOCOMPLETAR (EJ: ESCRIBIR "CASCO" O "BOM-001") -->
                             <div class="form-group flex-grow-2 autocomplete-wrapper">
-                                <label for="bItemSearchInput" class="form-label">🔍 Buscar Artículo (ej. "Camiseta", "Gorra", "TER-001")</label>
+                                <label for="bItemSearchInput" class="form-label">🔍 Buscar Artículo (ej. "Casco", "Traje", "BOM-001")</label>
                                 <input type="text" id="bItemSearchInput" class="form-control" placeholder="Escribí para buscar por código, nombre o tercerizados..." autocomplete="off">
                                 <div id="bSearchSuggestions" class="suggestions-dropdown"></div>
                             </div>
 
                             <div class="form-group flex-grow-2">
-                                <label for="bItemDescription" class="form-label">Prenda / Descripción *</label>
-                                <input type="text" id="bItemDescription" class="form-control" placeholder="Ej: Camiseta de Juego Sublimada">
+                                <label for="bItemDescription" class="form-label">Artículo / Descripción *</label>
+                                <input type="text" id="bItemDescription" class="form-control" placeholder="Ej: Traje Estructural Ignífugo Certificado">
                             </div>
                             <div class="form-group" style="width: 100px;">
                                 <label for="bItemColor" class="form-label">Color</label>
                                 <input type="text" id="bItemColor" class="form-control" placeholder="Ej: Azul">
                             </div>
                             <div class="form-group" style="width: 90px;">
-                                <label for="bItemSize" class="form-label">Talle</label>
+                                <label for="bItemSize" class="form-label">Talle / Medida</label>
                                 <input type="text" id="bItemSize" class="form-control" placeholder="Ej: L">
                             </div>
                             <div class="form-group" style="width: 100px;">
@@ -2177,10 +2140,10 @@
                             </div>
                             <div class="form-group flex-grow-1">
                                 <label for="bItemObs" class="form-label">Observaciones</label>
-                                <input type="text" id="bItemObs" class="form-control" placeholder="Ej: Sublimado full">
+                                <input type="text" id="bItemObs" class="form-control" placeholder="Ej: Con bandas reflectivas ignífugas">
                             </div>
                             <div style="display: flex; gap: 6px; align-items: flex-end;">
-                                <button type="button" id="bAddItemBtn" class="btn-add-item">+ Agregar Prenda</button>
+                                <button type="button" id="bAddItemBtn" class="btn-add-item">+ Agregar Artículo</button>
                                 <button type="button" id="bCancelEditItemBtn" class="btn-secondary" style="display: none; width: auto; padding: 10px 12px; font-size: 0.8rem;" title="Cancelar edición de prenda">✕</button>
                             </div>
                         </div>
@@ -2232,7 +2195,7 @@
                     <div class="budget-header-grid">
                         <div class="budget-brand-logo">
                             <img src="data:image/png;base64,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" alt="elmundodelbombero" style="height: 44px; width: auto; object-fit: contain; object-position: left center; display: block;">
-                            <span class="budget-brand-tagline">Equipamiento e indumentaria</span>
+                            <span class="budget-brand-tagline">Equipamiento e indumentaria para bomberos</span>
                         </div>
                         <div>
                             <div class="budget-meta-title-cell">PRESUPUESTO</div>
@@ -2281,9 +2244,9 @@
                         <thead>
                             <tr>
                                 <th style="width: 45px;">Ítem</th>
-                                <th>Prenda / descripción</th>
+                                <th>Artículo / descripción</th>
                                 <th style="width: 100px;">Color</th>
-                                <th style="width: 70px;">Talle</th>
+                                <th style="width: 70px;">Talle / Medida</th>
                                 <th style="width: 75px;">Cantidad</th>
                                 <th style="width: 110px;">Precio unitario</th>
                                 <th style="width: 110px;">Subtotal</th>
@@ -2352,7 +2315,7 @@
 
                     <div class="budget-banner-footer">
                         <div class="budget-banner-text">elmundodelbombero | WhatsApp +54 911 3636-0001</div>
-                        <div class="budget-banner-sub">Ropa que acompaña tu mejor etapa</div>
+                        <div class="budget-banner-sub">Equipamiento y protección para quienes salvan vidas</div>
                     </div>
 
                 </div>
@@ -2508,7 +2471,7 @@
                                 <input type="number" id="orderItemQtyInput" class="form-control" value="1" min="1">
                             </div>
                             <div class="form-group" style="width: 160px; margin-bottom: 0;">
-                                <label for="orderItemCtrl1Input" class="form-label" style="font-size: 0.78rem;">1° Control (Taller)</label>
+                                <label for="orderItemCtrl1Input" class="form-label" style="font-size: 0.78rem;">1° Control (Depósito)</label>
                                 <input type="text" id="orderItemCtrl1Input" class="form-control" value="[   ] Conforme" placeholder="[   ] Conforme">
                             </div>
                             <div class="form-group" style="width: 160px; margin-bottom: 0;">
@@ -2525,7 +2488,7 @@
                     <!-- CONTROLES DE CALIDAD EDITABLES (OPCIONAL) -->
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 12px;">
                         <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px;">
-                            <div style="font-size: 0.8rem; font-weight: 800; color: #334155; margin-bottom: 8px;">🔍 Datos 1° Control (Taller)</div>
+                            <div style="font-size: 0.8rem; font-weight: 800; color: #334155; margin-bottom: 8px;">🔍 Datos 1° Control (Depósito)</div>
                             <div class="form-row" style="margin-bottom: 6px;">
                                 <input type="text" id="orderCtrl1WhoInput" class="form-control" placeholder="Controló (Nombre)" style="font-size: 0.82rem; padding: 6px 8px;">
                                 <input type="date" id="orderCtrl1DateInput" class="form-control" style="font-size: 0.82rem; padding: 6px 8px;">
@@ -2554,7 +2517,7 @@
                     <div class="budget-header-grid" style="align-items: center; padding-bottom: 18px;">
                         <div class="budget-brand-logo">
                             <img src="data:image/png;base64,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" alt="elmundodelbombero" style="height: 44px; width: auto; object-fit: contain; object-position: left center; display: block;">
-                            <span class="budget-brand-tagline">Equipamiento e indumentaria</span>
+                            <span class="budget-brand-tagline">Equipamiento e indumentaria para bomberos</span>
                             <div style="margin-top: 10px; font-size: 1.45rem; font-weight: 900; color: #0f172a; letter-spacing: 0.5px;">
                                 NOTA DE PEDIDO
                             </div>
@@ -2584,7 +2547,7 @@
                     <table class="budget-client-table">
                         <tr>
                             <td class="budget-client-label" style="width: 190px;">Cliente / Razón Social:</td>
-                            <td id="viewOrderClientName" class="budget-client-val">Club Atlético Social y Deportivo</td>
+                            <td id="viewOrderClientName" class="budget-client-val">Cuartel de Bomberos Voluntarios Central</td>
                             <td class="budget-client-label" style="width: 190px;">Fecha de Emisión:</td>
                             <td id="viewOrderIssueDate" class="budget-client-val" style="width: 160px; text-align: center;">16/10/2026</td>
                         </tr>
@@ -2607,7 +2570,7 @@
                                 <th style="width: 55px;">ÍTEM</th>
                                 <th style="text-align: left; padding-left: 14px;">ARTÍCULO / DESCRIPCIÓN DETALLADA</th>
                                 <th style="width: 110px;">CANTIDAD</th>
-                                <th style="width: 165px;">1° CONTROL (TALLER)</th>
+                                <th style="width: 165px;">1° CONTROL (DEPÓSITO)</th>
                                 <th style="width: 165px;">2° CONTROL (FINAL)</th>
                             </tr>
                         </thead>
@@ -2679,7 +2642,7 @@
 
                     <div class="budget-banner-footer" style="margin-top: 14px;">
                         <div class="budget-banner-text">elmundodelbombero | Nota de Pedido e Inspección de Calidad</div>
-                        <div class="budget-banner-sub">Documento interno de producción, control de taller y despacho</div>
+                        <div class="budget-banner-sub">Documento interno de preparación, control de calidad y despacho</div>
                     </div>
 
                 </div>
@@ -2702,7 +2665,7 @@
                                 <th>Cliente / Razón Social</th>
                                 <th>Fecha Emisión</th>
                                 <th>🚚 Fecha de Entrega</th>
-                                <th>Artículos / Total Prendas</th>
+                                <th>Artículos / Total Unidades</th>
                                 <th style="width: 150px; text-align: center;">Acciones</th>
                             </tr>
                         </thead>
@@ -2794,14 +2757,14 @@
                         </div>
                         <div class="form-group">
                             <label for="ocClientName" class="form-label">👤 Cliente *</label>
-                            <input type="text" id="ocClientName" class="form-control" placeholder="Ej: Club Atlético Central / Colegio San José" required>
+                            <input type="text" id="ocClientName" class="form-control" placeholder="Ej: Cuartel Bomberos Centro / Defensa Civil" required>
                         </div>
                     </div>
 
                     <!-- FILA 2: DESCRIPCIÓN DEL PEDIDO, VALOR TOTAL PRESUPUESTADO Y ESTADO DEL PEDIDO -->
                     <div class="form-row-4" style="margin-top: 8px;">
                         <div class="form-group" style="grid-column: span 2;">
-                            <label for="ocDescription" class="form-label">👕 Descripción del Pedido / Detalle de Prendas *</label>
+                            <label for="ocDescription" class="form-label">🚒 Descripción del Pedido / Detalle de Equipos *</label>
                             <input type="text" id="ocDescription" class="form-control" placeholder="Ej: 25 Camisetas Titulares Sublimadas + 25 Shorts" required>
                         </div>
                         <div class="form-group">
@@ -2946,7 +2909,7 @@
             <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
                 <div>
                     <h2 class="card-title">🏷️ Productos</h2>
-                    <p class="card-description">Lista oficial de precios, códigos SKU, prendas propias y productos tercerizados para cotizar.</p>
+                    <p class="card-description">Lista oficial de precios, códigos SKU, equipamiento bomberil y productos tercerizados para cotizar.</p>
                 </div>
                 <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
                     <span id="dbTotalProductsBadge" style="background: #fff5f2; color: #F3542C; border: 1px solid #fed7aa; padding: 8px 14px; border-radius: 9999px; font-size: 0.85rem; font-weight: 700;">
@@ -2965,8 +2928,8 @@
             <div style="background: #f8fafc; padding: 22px; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 24px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
                     <div>
-                        <h3 id="formTitle" style="font-size: 1.02rem; font-weight: 800; color: var(--text-primary); margin: 0;">➕ Cargar Producto / Prenda</h3>
-                        <p id="formDescription" style="font-size: 0.82rem; color: var(--text-secondary); margin: 2px 0 0 0;">Ingresá los datos de la prenda. El código/SKU se genera automáticamente al elegir la línea.</p>
+                        <h3 id="formTitle" style="font-size: 1.02rem; font-weight: 800; color: var(--text-primary); margin: 0;">➕ Cargar Artículo / Equipo</h3>
+                        <p id="formDescription" style="font-size: 0.82rem; color: var(--text-secondary); margin: 2px 0 0 0;">Ingresá los datos del artículo o equipo. El código/SKU se genera automáticamente al elegir la línea.</p>
                     </div>
                     <span style="font-size: 0.78rem; color: #059669; font-weight: 600; background: #ecfdf5; padding: 4px 10px; border-radius: 999px; border: 1px solid #a7f3d0;">
                         💾 Guardado permanente en LocalStorage
@@ -2992,14 +2955,14 @@
                         </div>
 
                         <div class="form-group" style="margin-bottom: 0;">
-                            <label for="productName" class="form-label">Nombre de la Prenda / Producto *</label>
-                            <input type="text" id="productName" class="form-control" placeholder="Ej: Camiseta de Juego Sublimada / Gorra Tercerizada">
+                            <label for="productName" class="form-label">Nombre del Artículo / Equipo *</label>
+                            <input type="text" id="productName" class="form-control" placeholder="Ej: Traje Estructural Ignífugo Certificado / Gorra Tercerizada">
                         </div>
 
                         <div class="form-group" style="margin-bottom: 0;">
                             <label for="productSKU" class="form-label">Código / SKU (Autogenerado)</label>
                             <div style="display: flex; gap: 6px;">
-                                <input type="text" id="productSKU" class="form-control" style="font-weight: 700; color: var(--color-primary);" placeholder="Ej: DEP-001 / TER-001">
+                                <input type="text" id="productSKU" class="form-control" style="font-weight: 700; color: var(--color-primary);" placeholder="Ej: BOM-001 / TER-001">
                                 <button type="button" id="btnAutoSKU" class="btn-secondary" style="padding: 6px 12px; font-size: 0.8rem; white-space: nowrap; width: auto;" title="Generar nuevo código automático">✨ Auto</button>
                             </div>
                         </div>
@@ -3037,7 +3000,7 @@
             <!-- BARRA DE BÚSQUEDA Y FILTRO DE LA BASE DE DATOS DE PRODUCTOS -->
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; background: #ffffff; padding: 14px 16px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
                 <div style="display: flex; align-items: center; gap: 10px; flex: 1; min-width: 260px;">
-                    <input type="text" id="dbSearchInput" class="form-control" placeholder="🔍 Buscar producto por código (ej: DEP-001, TER-001), nombre o línea...">
+                    <input type="text" id="dbSearchInput" class="form-control" placeholder="🔍 Buscar producto por código (ej: BOM-001, TER-001), nombre o línea...">
                 </div>
                 <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
                     <label for="dbCategoryFilter" style="font-size: 0.85rem; font-weight: 700; color: var(--text-secondary);">Filtrar por Línea:</label>
@@ -3057,7 +3020,7 @@
                     <thead>
                         <tr>
                             <th>Código / SKU</th>
-                            <th>Nombre de la Prenda / Producto</th>
+                            <th>Nombre del Artículo / Equipo</th>
                             <th>Línea de Producto</th>
                             <th>Precio Unitario ($)</th>
                             <th>Stock &amp; Trazabilidad</th>
@@ -3133,8 +3096,8 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="crmClientName" class="form-label">Cliente / Institución / Club *</label>
-                        <input type="text" id="crmClientName" class="form-control" placeholder="Ej: Club Atlético Central / Egresados 2026">
+                        <label for="crmClientName" class="form-label">Cuartel / Empresa / Organismo *</label>
+                        <input type="text" id="crmClientName" class="form-control" placeholder="Ej: Cuartel Bomberos Voluntarios / Municipalidad">
                     </div>
                     <div class="form-group">
                         <label for="crmPhone" class="form-label">Teléfono / WhatsApp *</label>
@@ -3383,7 +3346,7 @@
             <div class="card-header no-print" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
                 <div>
                     <h2 class="card-title">👕 Catálogo</h2>
-                    <p class="card-description">Prendas propias y artículos tercerizados filtrables por línea comercial.</p>
+                    <p class="card-description">Equipamiento bomberil propio y artículos tercerizados filtrables por línea comercial.</p>
                 </div>
                 <div>
                     <button type="button" id="stockNavToCatalogBtn" class="btn-submit" style="font-size: 0.86rem; padding: 9px 16px;">
@@ -3412,7 +3375,7 @@
 
                 <div class="form-group" style="flex: 2; min-width: 260px;">
                     <label for="stockSearchInput" class="form-label" style="font-size: 0.82rem; font-weight: 700;">
-                        🔍 Buscar por Prenda, Producto Tercerizado o Código SKU
+                        🔍 Buscar por Artículo, Equipo Tercerizado o Código SKU
                     </label>
                     <input type="text" id="stockSearchInput" class="form-control" placeholder="Ej: Camiseta, Short, Buzo, Gorra, DEP-001, TER-001..." style="padding: 8px 12px; font-size: 0.9rem;">
                 </div>
@@ -3425,7 +3388,7 @@
                     <thead>
                         <tr>
                             <th>Código SKU</th>
-                            <th>Prenda / Producto que Trabajamos</th>
+                            <th>Artículo / Equipo que Trabajamos</th>
                             <th>Categoría / Línea</th>
                             <th>Precio Unitario ($)</th>
                             <th style="width: 150px; text-align: center;">Acciones</th>
@@ -3439,7 +3402,7 @@
             <div id="stockSectionEmptyState" class="empty-state" style="padding: 36px 24px; display: none;">
                 <div class="empty-state-icon">👕</div>
                 <h3 class="empty-state-title">No se encontraron productos</h3>
-                <p class="empty-state-text">No hay prendas que coincidan con el filtro seleccionado o aún no cargaste productos.</p>
+                <p class="empty-state-text">No hay artículos que coincidan con el filtro seleccionado o aún no cargaste productos.</p>
             </div>
         </section>
 
@@ -3480,8 +3443,8 @@
                     <input type="hidden" id="clientDbEditId" value="">
                     <div class="crm-form-grid">
                         <div class="form-group" style="margin-bottom: 0;">
-                            <label for="clientDbName" class="form-label">Nombre del Cliente / Club / Colegio / Empresa *</label>
-                            <input type="text" id="clientDbName" class="form-control" placeholder="Ej: Club Atlético Belgrano / Colegio San José" required>
+                            <label for="clientDbName" class="form-label">Nombre del Cuartel / Empresa / Organismo *</label>
+                            <input type="text" id="clientDbName" class="form-control" placeholder="Ej: Cuartel Bomberos Voluntarios / Brigada Forestal" required>
                         </div>
 
                         <div class="form-group" style="margin-bottom: 0;">
@@ -3527,7 +3490,7 @@
 
                         <div class="form-group" style="margin-bottom: 0; grid-column: 1 / -1;">
                             <label for="clientDbNotes" class="form-label">Observaciones / Datos de Facturación / Notas del Cliente</label>
-                            <input type="text" id="clientDbNotes" class="form-control" placeholder="Ej: CUIT, preferencias de talles o detalles importantes...">
+                            <input type="text" id="clientDbNotes" class="form-control" placeholder="Ej: CUIT, normativa IRAM/NFPA o detalles importantes...">
                         </div>
                     </div>
 
@@ -4314,7 +4277,7 @@
                         </div>
                         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;">
                             <div>
-                                <label for="fichaEditClientName" style="font-size: 0.75rem; font-weight: 700; color: #1c1917; display: block; margin-bottom: 4px;">Cliente / Institución / Club *</label>
+                                <label for="fichaEditClientName" style="font-size: 0.75rem; font-weight: 700; color: #1c1917; display: block; margin-bottom: 4px;">Cuartel / Empresa / Organismo *</label>
                                 <input type="text" id="fichaEditClientName" class="form-control" style="background: #ffffff;" placeholder="Nombre del cliente o club">
                             </div>
                             <div>
@@ -4439,7 +4402,7 @@
                             </div>
                             <div>
                                 <label for="fichaNewTratativaInput" style="font-size: 0.74rem; font-weight: 700; color: #1c1917; display: block; margin-bottom: 4px;">Detalle de la Tratativa / Acuerdo *</label>
-                                <input type="text" id="fichaNewTratativaInput" class="form-control" placeholder="Ej: Pidió cotizar 25 camisetas + short, enviamos catálogo..." style="padding: 8px 12px; font-size: 0.85rem; background: #ffffff;">
+                                <input type="text" id="fichaNewTratativaInput" class="form-control" placeholder="Ej: Pidió cotizar 20 cascos estructurales + guantes, enviamos catálogo..." style="padding: 8px 12px; font-size: 0.85rem; background: #ffffff;">
                             </div>
                             <div>
                                 <label for="fichaNewTratativaFollowUpDate" style="font-size: 0.74rem; font-weight: 700; color: #b91c1c; display: block; margin-bottom: 4px;">📅 Fecha Próximo Contacto (Agenda)</label>
@@ -4475,7 +4438,7 @@
                                     <th>N.º Folio</th>
                                     <th>Fecha</th>
                                     <th>Línea</th>
-                                    <th>Prendas / Ítems Cotizados</th>
+                                    <th>Artículos / Ítems Cotizados</th>
                                     <th>Total</th>
                                     <th>Seña</th>
                                     <th>Saldo</th>
@@ -4597,36 +4560,6 @@
         </button>
     </div>
 
-    <!-- PANTALLA COMPLETA: ÓRDENES DE PRODUCCIÓN (IFRAME) -->
-    <div id="opFullscreenOverlay" class="no-print">
-        <div style="background: linear-gradient(135deg, #09090b 0%, #1c1917 100%); color: #ffffff; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 2px solid #2563eb;">
-            <div style="display: flex; align-items: center; gap: 10px;">
-                <span style="font-size: 1.15rem;">🏭</span>
-                <strong style="font-size: 0.96rem; letter-spacing: -0.2px;">Órdenes de Producción (Planilla R. 050)</strong>
-            </div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-                <button type="button" id="minimizeOpBtn" class="btn-secondary" style="padding: 6px 14px; font-size: 0.82rem; background: #27272a; color: #ffffff; border-color: #3f3f46;">
-                    ➖ Minimizar
-                </button>
-                <button type="button" id="closeOpBtn" class="btn-primary" style="padding: 6px 14px; font-size: 0.82rem;">
-                    ✕ Cerrar
-                </button>
-            </div>
-        </div>
-        <iframe id="opIframe" data-src="/op/index.html" src="about:blank" style="flex: 1; width: 100%; height: 100%; border: none; background: #ffffff;"></iframe>
-    </div>
-
-    <!-- BARRITA FLOTANTE MINIMIZADA DE ÓRDENES DE PRODUCCIÓN -->
-    <div id="opMinimizedDock" class="no-print">
-        <span style="font-size: 0.84rem; font-weight: 700;">🏭 Órdenes de Producción</span>
-        <button type="button" id="maximizeOpBtn" style="background: #2563eb; color: #ffffff; border: none; border-radius: 999px; padding: 4px 10px; font-size: 0.76rem; font-weight: 700; cursor: pointer;">
-            🗖 Maximizar
-        </button>
-        <button type="button" id="closeOpDockBtn" style="background: rgba(255,255,255,0.12); color: #ffffff; border: none; border-radius: 999px; padding: 4px 8px; font-size: 0.76rem; font-weight: 700; cursor: pointer;" title="Cerrar">
-            ✕
-        </button>
-    </div>
-
     <!-- MODAL DE TRAZABILIDAD, STOCK Y LOTES DE PRODUCTO -->
     <div id="productStockModal" class="modal-overlay no-print" style="display: none; z-index: 90000; align-items: center; justify-content: center;">
         <div style="background: #ffffff; border-radius: 16px; width: 920px; max-width: 96vw; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); border: 1px solid #e2e8f0;">
@@ -4667,7 +4600,7 @@
                         </div>
                         <div class="form-group" style="margin-bottom: 0; grid-column: 1 / -1;">
                             <label for="stockMoveObs" class="form-label">Observación</label>
-                            <input type="text" id="stockMoveObs" class="form-control" placeholder="Ej: Ingreso de taller / ajuste de inventario...">
+                            <input type="text" id="stockMoveObs" class="form-control" placeholder="Ej: Ingreso de depósito / ajuste de inventario...">
                         </div>
                     </div>
                     <div style="margin-top: 12px; display: flex; justify-content: flex-end;">
@@ -4816,16 +4749,16 @@
                 const todayStr = new Date().toISOString().split('T')[0];
 
                 const defaultTercerizados = [
-                    { id: 'ter_101', sku: 'TER-001', name: 'Gorra Trucker / Gabardina Personalizada (Tercerizado)', category: 'Tercerizados', price: 9500, stock: 0, createdAt: new Date().toISOString() },
-                    { id: 'ter_102', sku: 'TER-002', name: 'Medias Deportivas Personalizadas - Par (Tercerizado)', category: 'Tercerizados', price: 7800, stock: 0, createdAt: new Date().toISOString() },
-                    { id: 'ter_103', sku: 'TER-003', name: 'Bolso / Mochila Deportiva Personalizada (Tercerizado)', category: 'Tercerizados', price: 26000, stock: 0, createdAt: new Date().toISOString() },
-                    { id: 'ter_104', sku: 'TER-004', name: 'Pelota Deportiva Fútbol / Básquet / Vóley (Tercerizado)', category: 'Tercerizados', price: 24000, stock: 0, createdAt: new Date().toISOString() },
-                    { id: 'ter_105', sku: 'TER-005', name: 'Botella / Caramañola Deportiva Personalizada (Tercerizado)', category: 'Tercerizados', price: 8500, stock: 0, createdAt: new Date().toISOString() },
-                    { id: 'ter_106', sku: 'TER-006', name: 'Bandera / Banderín Institucional (Tercerizado)', category: 'Tercerizados', price: 16000, stock: 0, createdAt: new Date().toISOString() },
-                    { id: 'ter_107', sku: 'TER-007', name: 'Servicio de Bordado Computarizado Escudo/Logo (Tercerizado)', category: 'Tercerizados', price: 4500, stock: 0, createdAt: new Date().toISOString() },
-                    { id: 'ter_108', sku: 'TER-008', name: 'Servicio de Estampado DTF / Vinilo Textil (Tercerizado)', category: 'Tercerizados', price: 3800, stock: 0, createdAt: new Date().toISOString() },
-                    { id: 'ter_109', sku: 'TER-009', name: 'Cuello Térmico / Buff Sublimado (Tercerizado)', category: 'Tercerizados', price: 6500, stock: 0, createdAt: new Date().toISOString() },
-                    { id: 'ter_110', sku: 'TER-010', name: 'Toalla Deportiva Microfibra Personalizada (Tercerizado)', category: 'Tercerizados', price: 11000, stock: 0, createdAt: new Date().toISOString() }
+                    { id: 'ter_101', sku: 'TER-001', name: 'Casco Estructural / Rescate Homologado (Tercerizado)', category: 'Tercerizados', price: 9500, stock: 0, createdAt: new Date().toISOString() },
+                    { id: 'ter_102', sku: 'TER-002', name: 'Guantes Estructurales Ignífugos - Par (Tercerizado)', category: 'Tercerizados', price: 7800, stock: 0, createdAt: new Date().toISOString() },
+                    { id: 'ter_103', sku: 'TER-003', name: 'Bolso / Mochila Porta Equipo Bomberil (Tercerizado)', category: 'Tercerizados', price: 26000, stock: 0, createdAt: new Date().toISOString() },
+                    { id: 'ter_104', sku: 'TER-004', name: 'Linterna LED Antideflagrante para Casco (Tercerizado)', category: 'Tercerizados', price: 24000, stock: 0, createdAt: new Date().toISOString() },
+                    { id: 'ter_105', sku: 'TER-005', name: 'Botas de Cuero Ignífugas con Puntera (Tercerizado)', category: 'Tercerizados', price: 8500, stock: 0, createdAt: new Date().toISOString() },
+                    { id: 'ter_106', sku: 'TER-006', name: 'Bandera / Estandarte Institucional de Cuartel (Tercerizado)', category: 'Tercerizados', price: 16000, stock: 0, createdAt: new Date().toISOString() },
+                    { id: 'ter_107', sku: 'TER-007', name: 'Servicio de Bordado Escudo de Cuartel/Brigada (Tercerizado)', category: 'Tercerizados', price: 4500, stock: 0, createdAt: new Date().toISOString() },
+                    { id: 'ter_108', sku: 'TER-008', name: 'Servicio de Estampado Reflectivo Ignífugo (Tercerizado)', category: 'Tercerizados', price: 3800, stock: 0, createdAt: new Date().toISOString() },
+                    { id: 'ter_109', sku: 'TER-009', name: 'Capucha Monja Ignífuga Nomex (Tercerizado)', category: 'Tercerizados', price: 6500, stock: 0, createdAt: new Date().toISOString() },
+                    { id: 'ter_110', sku: 'TER-010', name: 'Manta Ignífuga / Kit Primeros Auxilios (Tercerizado)', category: 'Tercerizados', price: 11000, stock: 0, createdAt: new Date().toISOString() }
                 ];
 
                 if (products.length === 0 && leads.length === 0 && presupuestos.length === 0) {
@@ -4839,34 +4772,34 @@
                     leads = [
                         {
                             id: 'lead_001',
-                            clientName: 'Colegio San José - Egresados 2026',
+                            clientName: 'Cuartel Bomberos Voluntarios San José',
                             phone: '1136360001',
-                            category: 'Egresados',
+                            category: 'Bombero',
                             stage: '4. Diseño / Mockup',
                             totalValue: 1020000,
                             advancePayment: 510000,
                             followUpDate: todayStr,
-                            notes: '30 buzos sublimados canguro talle S al XL. Tela de friso con capucha personalizada.',
+                            notes: '15 trajes estructurales completos con bandas reflectivas ignífugas.',
                             tratativas: [
-                                { id: 'trat_1', fecha: todayStr + ' 09:30', tipo: '💬 WhatsApp / Mensaje', etapa: '2. Relevamiento / Briefing', detalle: 'Consulta inicial de delegados de 5to año por 30 buzos canguro sublimados.' },
-                                { id: 'trat_2', fecha: todayStr + ' 11:15', tipo: '📄 Presupuesto Emitido', etapa: '3. Presupuestación', detalle: 'Se envió Presupuesto N.º 0001 por 30 Buzos Egresados Canguro ($ 1.020.000).' },
-                                { id: 'trat_3', fecha: todayStr + ' 16:40', tipo: '🎨 Muestra / Diseño', etapa: '4. Diseño / Mockup', detalle: 'Aprobaron paleta de colores azul marino y dorado. Pendiente listado final de apodos.' }
+                                { id: 'trat_1', fecha: todayStr + ' 09:30', tipo: '💬 WhatsApp / Mensaje', etapa: '2. Relevamiento / Briefing', detalle: 'Consulta inicial de jefatura de cuartel por 15 trajes estructurales.' },
+                                { id: 'trat_2', fecha: todayStr + ' 11:15', tipo: '📄 Presupuesto Emitido', etapa: '3. Presupuestación', detalle: 'Se envió Presupuesto N.º 0001 por 15 Trajes Estructurales ($ 1.020.000).' },
+                                { id: 'trat_3', fecha: todayStr + ' 16:40', tipo: '🎨 Muestra / Diseño', etapa: '4. Diseño / Mockup', detalle: 'Aprobaron especificaciones técnicas y talles. Pendiente orden de compra.' }
                             ],
                             createdAt: new Date().toISOString()
                         },
                         {
                             id: 'lead_002',
-                            clientName: 'Club Atlético Central',
+                            clientName: 'Brigada Industrial Petroquímica Sur',
                             phone: '1145678901',
-                            category: 'Deportiva',
+                            category: 'Empresas',
                             stage: '3. Presupuestación',
                             totalValue: 370000,
                             advancePayment: 185000,
                             followUpDate: todayStr,
-                            notes: '20 conjuntos de camiseta y short de juego. Sublimado de sponsors.',
+                            notes: '20 equipos forestales ignífugos + cascos de rescate.',
                             tratativas: [
-                                { id: 'trat_4', fecha: todayStr + ' 10:00', tipo: '📞 Llamada Telefónica', etapa: '2. Relevamiento / Briefing', detalle: 'Relevamiento con comisión directiva: necesitan 20 conjuntos titulares con escudos bordados/sublimados.' },
-                                { id: 'trat_5', fecha: todayStr + ' 14:20', tipo: '📄 Presupuesto Emitido', etapa: '3. Presupuestación', detalle: 'Enviado Presupuesto N.º 0002 por 20 Camisetas de Juego Sublimadas ($ 370.000).' }
+                                { id: 'trat_4', fecha: todayStr + ' 10:00', tipo: '📞 Llamada Telefónica', etapa: '2. Relevamiento / Briefing', detalle: 'Relevamiento con seguridad e higiene: necesitan 20 equipos forestales y cascos.' },
+                                { id: 'trat_5', fecha: todayStr + ' 14:20', tipo: '📄 Presupuesto Emitido', etapa: '3. Presupuestación', detalle: 'Enviado Presupuesto N.º 0002 por 20 Equipos Forestales ($ 370.000).' }
                             ],
                             createdAt: new Date().toISOString()
                         }
@@ -4918,19 +4851,19 @@
                             numeroPresupuesto: '0001',
                             fechaEmision: todayStr,
                             fechaValidez: todayStr,
-                            plazoEntrega: '20 días hábiles desde aprobación de diseño',
+                            plazoEntrega: '20 días hábiles desde orden de compra',
                             formaPago: '50% seña transferencia / 50% contra entrega',
-                            lugarEntrega: 'Retiro por showroom / envío a colegio',
+                            lugarEntrega: 'Retiro por depósito / envío al cuartel',
                             cliente: {
                                 nombre: sanJose.clientName,
-                                contacto: 'Comisión de Padres / Delegados',
+                                contacto: 'Jefatura / Comisión Directiva',
                                 whatsapp: sanJose.phone || '1136360001',
-                                correo: 'egresados.sanjose@email.com',
+                                correo: 'cuartel.sanjose@bomberos.org',
                                 localidad: 'CABA / GBA',
-                                linea: 'EGRESADOS'
+                                linea: 'BOMBERO'
                             },
                             items: [
-                                { description: 'Buzo Egresados Canguro Sublimado Full', color: 'Azul Marino y Dorado', size: 'S al XL', quantity: 30, unitPrice: 34000, subtotal: 1020000, obs: 'Capucha forrada + nombres personalizados' }
+                                { description: 'Traje Estructural Ignífugo Certificado', color: 'Negro / Amarillo Alta Visibilidad', size: 'S al XL', quantity: 30, unitPrice: 34000, subtotal: 1020000, obs: 'Bandas reflectivas 3M + certificación' }
                             ],
                             financiero: {
                                 subtotal: 1020000,
@@ -4945,7 +4878,7 @@
                             updatedAt: new Date().toISOString()
                         });
                     }
-                    const clubCentral = leads.find(l => l.clientName && l.clientName.toLowerCase().includes('club atlético central'));
+                    const clubCentral = leads.find(l => l.clientName && l.clientName.toLowerCase().includes('brigada industrial petroquímica sur'));
                     if (clubCentral) {
                         sampleBudgets.push({
                             id: 'pres_sample_002',
@@ -4955,17 +4888,17 @@
                             fechaValidez: todayStr,
                             plazoEntrega: '15 días hábiles',
                             formaPago: 'Transferencia bancaria 50% anticipo',
-                            lugarEntrega: 'Sede del Club',
+                            lugarEntrega: 'Planta Industrial Sur',
                             cliente: {
                                 nombre: clubCentral.clientName,
-                                contacto: 'Secretaría Deportiva',
+                                contacto: 'Seguridad e Higiene',
                                 whatsapp: clubCentral.phone || '1145678901',
-                                correo: 'contacto@clubcentral.org',
+                                correo: 'seguridad@petroquimicasur.com',
                                 localidad: 'Buenos Aires',
-                                linea: 'DEPORTIVO'
+                                linea: 'EMPRESAS'
                             },
                             items: [
-                                { description: 'Camiseta de Juego Sublimada Titular', color: 'Rojo y Blanco', size: 'M al XXL', quantity: 20, unitPrice: 18500, subtotal: 370000, obs: 'Números dorsales y sponsors incluidos' }
+                                { description: 'Equipo Forestal Ignífugo Completo', color: 'Rojo y Blanco', size: 'M al XXL', quantity: 20, unitPrice: 18500, subtotal: 370000, obs: 'Escudo de brigada bordado en espalda' }
                             ],
                             financiero: {
                                 subtotal: 370000,
@@ -5429,7 +5362,7 @@
                 if (!bItemQuickSelect) return;
                 const products = getProducts();
                 const currentVal = bItemQuickSelect.value;
-                bItemQuickSelect.innerHTML = '<option value="">-- Elegir prenda propia o 🤝 Producto Tercerizado --</option>';
+                bItemQuickSelect.innerHTML = '<option value="">-- Elegir artículo propio o 🤝 Producto Tercerizado --</option>';
 
                 const groups = [
                     { key: 'terceriz',   label: '🤝 PRODUCTOS TERCERIZADOS (Para Cotizar)' },
@@ -5498,7 +5431,7 @@
             }
 
             /**
-             * Renderiza el menú de sugerencias predictivas cuando se escribe p.ej. "CAMISETA" o "TERCERIZADO"
+             * Renderiza el menú de sugerencias predictivas cuando se escribe p.ej. "CASCO" o "BOM-001"
              */
             function renderBudgetItemSuggestions(rawQuery) {
                 const query = (rawQuery || '').trim().toLowerCase();
@@ -5571,7 +5504,7 @@
                 if (!autoAddToBudget) {
                     if (bEditingItemIndexInput) bEditingItemIndexInput.value = '-1';
                     if (bAddItemBtn) {
-                        bAddItemBtn.textContent = '+ Agregar Prenda';
+                        bAddItemBtn.textContent = '+ Agregar Artículo';
                         bAddItemBtn.style.backgroundColor = '';
                     }
                     if (bCancelEditItemBtn) bCancelEditItemBtn.style.display = 'none';
@@ -5629,7 +5562,7 @@
 
                     if (bEditingItemIndexInput) bEditingItemIndexInput.value = String(existingIdx);
                     if (bAddItemBtn) {
-                        bAddItemBtn.textContent = `💾 Actualizar Prenda (#${existingIdx + 1})`;
+                        bAddItemBtn.textContent = `💾 Actualizar Artículo (#${existingIdx + 1})`;
                         bAddItemBtn.style.backgroundColor = '#F3542C';
                     }
                     if (bCancelEditItemBtn) bCancelEditItemBtn.style.display = 'inline-flex';
@@ -5645,7 +5578,7 @@
                         }, 80);
                     }
 
-                    showBudgetAlert(`✅ Producto "${p.name}" (${formatCurrency(unitPrice)}) cargado automáticamente en el presupuesto. Podés ajustar cantidad, color o talle arriba y presionar "💾 Actualizar Prenda (#${existingIdx + 1})".`, 'success');
+                    showBudgetAlert(`✅ Producto "${p.name}" (${formatCurrency(unitPrice)}) cargado automáticamente en el presupuesto. Podés ajustar cantidad, color o talle arriba y presionar "💾 Actualizar Artículo (#${existingIdx + 1})".`, 'success');
                     showSaveNotification(
                         '✅ Producto Cargado en Cotizador',
                         `"${p.name}" (${formatCurrency(unitPrice)}) ya fue agregado automáticamente al presupuesto.`,
@@ -5653,7 +5586,7 @@
                     );
                 } else {
                     bItemQuantityInput.focus();
-                    showBudgetAlert(`Artículo "${p.name}" seleccionado (${formatCurrency(p.price)}). Indicá color, talle, cantidad u observaciones y hacé clic en "+ Agregar Prenda" para incluirlo en el presupuesto.`, 'success');
+                    showBudgetAlert(`Artículo "${p.name}" seleccionado (${formatCurrency(p.price)}). Indicá color, talle, cantidad u observaciones y hacé clic en "+ Agregar Artículo" para incluirlo en el presupuesto.`, 'success');
                     updateBudgetView();
                 }
             }
@@ -5995,7 +5928,7 @@
             function resetBudgetItemEditorState() {
                 if (bEditingItemIndexInput) bEditingItemIndexInput.value = '-1';
                 if (bAddItemBtn) {
-                    bAddItemBtn.textContent = '+ Agregar Prenda';
+                    bAddItemBtn.textContent = '+ Agregar Artículo';
                     bAddItemBtn.style.backgroundColor = '';
                 }
                 if (bCancelEditItemBtn) bCancelEditItemBtn.style.display = 'none';
@@ -6064,7 +5997,7 @@
                 const obs = bItemObsInput.value.trim();
 
                 if (!description) {
-                    showBudgetAlert('La descripción o prenda del artículo es obligatoria.', 'error');
+                    showBudgetAlert('La descripción del artículo o equipo es obligatoria.', 'error');
                     bItemDescriptionInput.focus();
                     return;
                 }
@@ -6097,7 +6030,7 @@
 
                 if (!isNaN(editIdx) && editIdx >= 0 && editIdx < currentBudgetItems.length) {
                     currentBudgetItems[editIdx] = itemData;
-                    showBudgetAlert(`✅ Prenda #${editIdx + 1} actualizada: ${description} (x${qty})`, 'success');
+                    showBudgetAlert(`✅ Artículo #${editIdx + 1} actualizada: ${description} (x${qty})`, 'success');
                 } else {
                     currentBudgetItems.push(itemData);
                     showBudgetAlert(`Agregado: ${description} (x${qty})`, 'success');
@@ -6195,7 +6128,7 @@
                         bItemUnitPriceInput.value = item.unitPrice || 0;
                         bItemObsInput.value = item.obs || '';
                         if (bAddItemBtn) {
-                            bAddItemBtn.textContent = `💾 Actualizar Prenda (#${idx + 1})`;
+                            bAddItemBtn.textContent = `💾 Actualizar Artículo (#${idx + 1})`;
                             bAddItemBtn.style.backgroundColor = '#F3542C';
                         }
                         if (bCancelEditItemBtn) bCancelEditItemBtn.style.display = 'inline-flex';
@@ -6226,7 +6159,7 @@
                 }
 
                 if (currentBudgetItems.length === 0) {
-                    showBudgetAlert('Cargá al menos un artículo o prenda para cotizar.', 'error');
+                    showBudgetAlert('Cargá al menos un artículo o equipo para cotizar.', 'error');
                     bItemSearchInput.focus();
                     return;
                 }
@@ -6688,7 +6621,7 @@
                             const total = b.financiero ? b.financiero.total : 0;
                             const itemsText = Array.isArray(b.items) && b.items.length > 0
                                 ? b.items.map(it => `${it.description} (x${it.quantity})`).join(', ')
-                                : 'Sin prendas detalladas';
+                                : 'Sin artículos detallados';
                             const linkedLead = leads.find(l => l.id === b.leadId || (l.clientName || '').toLowerCase() === clientName.toLowerCase());
 
                             return `
@@ -6841,7 +6774,7 @@
 
             let currentOrderNoteItems = [
                 {
-                    description: 'Camisetas Titulares Juego (Sublimadas)',
+                    description: 'Trajes Estructurales Ignífugos (Certificados)',
                     quantity: 1,
                     ctrl1: '[   ] Conforme',
                     ctrl2: '[   ] Conforme'
@@ -7016,7 +6949,7 @@
                 if (!activeLead) {
                     if (orderNumberInput && !orderNumberInput.value) orderNumberInput.value = '0001';
                     if (orderBudgetNumInput) orderBudgetNumInput.value = '0001';
-                    if (orderClientNameInput) orderClientNameInput.value = 'Club Atlético Social y Deportivo';
+                    if (orderClientNameInput) orderClientNameInput.value = 'Cuartel de Bomberos Voluntarios Central';
                     if (orderClientPhoneInput) orderClientPhoneInput.value = '+54 9 11 5555-1234';
                     if (orderIssueDateInput) orderIssueDateInput.value = getTodayDateISO();
                     if (orderDeliveryDateInput && !orderDeliveryDateInput.value) orderDeliveryDateInput.value = getFutureDateISO(12);
@@ -7029,7 +6962,7 @@
                     if (orderCtrl2ObsInput) orderCtrl2ObsInput.value = '';
                     currentOrderNoteItems = [
                         {
-                            description: 'Camisetas Titulares Juego (Sublimadas)',
+                            description: 'Trajes Estructurales Ignífugos (Certificados)',
                             quantity: 1,
                             ctrl1: '[   ] Conforme',
                             ctrl2: '[   ] Conforme'
@@ -8321,8 +8254,8 @@
                 form.reset();
                 editingProductIdInput.value = '';
                 productSKUInput.value = '';
-                formTitle.textContent = '➕ Cargar Producto / Prenda';
-                formDescription.textContent = 'Ingresá los datos de la prenda. El código/SKU se genera automáticamente al elegir la línea.';
+                formTitle.textContent = '➕ Cargar Artículo / Equipo';
+                formDescription.textContent = 'Ingresá los datos del artículo o equipo. El código/SKU se genera automáticamente al elegir la línea.';
                 submitBtn.textContent = '💾 Guardar Producto';
                 cancelEditBtn.style.display = 'inline-flex';
                 cancelEditBtn.style.display = 'none';
@@ -10229,12 +10162,6 @@
                 if (targetId === 'costosSection') {
                     if (typeof window.openCostosFullscreen === 'function') {
                         window.openCostosFullscreen();
-                    }
-                    return;
-                }
-                if (targetId === 'opSection') {
-                    if (typeof window.openOpFullscreen === 'function') {
-                        window.openOpFullscreen();
                     }
                     return;
                 }
@@ -13424,47 +13351,6 @@
 
             if (closeCostosBtn) closeCostosBtn.addEventListener('click', closeCostosCompletely);
             if (closeCostosDockBtn) closeCostosDockBtn.addEventListener('click', closeCostosCompletely);
-
-            // --- VENTANA PANTALLA COMPLETA / MINIMIZADA PARA ÓRDENES DE PRODUCCIÓN ---
-            const opOverlay = document.getElementById('opFullscreenOverlay');
-            const opDock = document.getElementById('opMinimizedDock');
-            const opIframe = document.getElementById('opIframe');
-            const minimizeOpBtn = document.getElementById('minimizeOpBtn');
-            const maximizeOpBtn = document.getElementById('maximizeOpBtn');
-            const closeOpBtn = document.getElementById('closeOpBtn');
-            const closeOpDockBtn = document.getElementById('closeOpDockBtn');
-
-            window.openOpFullscreen = function() {
-                if (opIframe && (!opIframe.getAttribute('src') || opIframe.getAttribute('src') === 'about:blank')) {
-                    opIframe.setAttribute('src', opIframe.getAttribute('data-src'));
-                }
-                if (opOverlay) opOverlay.classList.add('open');
-                if (opDock) opDock.style.display = 'none';
-            };
-
-            if (minimizeOpBtn) {
-                minimizeOpBtn.addEventListener('click', () => {
-                    if (opOverlay) opOverlay.classList.remove('open');
-                    if (opDock) opDock.style.display = 'inline-flex';
-                });
-            }
-
-            if (maximizeOpBtn) {
-                maximizeOpBtn.addEventListener('click', () => {
-                    window.openOpFullscreen();
-                });
-            }
-
-            function closeOpCompletely() {
-                if (opOverlay) opOverlay.classList.remove('open');
-                if (opDock) opDock.style.display = 'none';
-                if (lastNonCostosSection && lastNonCostosSection !== 'costosSection' && lastNonCostosSection !== 'opSection') {
-                    switchSection(lastNonCostosSection);
-                }
-            }
-
-            if (closeOpBtn) closeOpBtn.addEventListener('click', closeOpCompletely);
-            if (closeOpDockBtn) closeOpDockBtn.addEventListener('click', closeOpCompletely);
 
             // --- PESTAÑA DATOS DE ENVÍO EN FICHA DEL CLIENTE ---
             const fichaEnvioTransporte = document.getElementById('fichaEnvioTransporte');
