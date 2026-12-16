@@ -12,7 +12,17 @@ const rootFallbackHtml = path.join(__dirname, 'CRM EL MUNDO DEL BOMBERO - copia.
 const entryHtmlPath = fs.existsSync(publicIndex) ? publicIndex : rootFallbackHtml;
 
 app.use(express.json({ limit: '25mb' }));
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'public'), {
+  etag: false,
+  lastModified: false,
+  setHeaders: (res, filePath) => {
+    if (filePath.endsWith('.html')) {
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+      res.setHeader('Pragma', 'no-cache');
+      res.setHeader('Expires', '0');
+    }
+  }
+}));
 
 // Conexión a PostgreSQL (Railway provee DATABASE_URL automáticamente al vincular Postgres)
 const hasDatabaseUrl = Boolean(process.env.DATABASE_URL);
@@ -214,8 +224,11 @@ app.use('/op', (_req, res) => {
   res.status(404).send('Falta subir la carpeta /public/op al repositorio.');
 });
 
-// Cualquier otra ruta devuelve el frontend principal
+// Cualquier otra ruta devuelve el frontend principal sin caché
 app.get('*', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Expires', '0');
   res.sendFile(fs.existsSync(publicIndex) ? publicIndex : rootFallbackHtml);
 });
 

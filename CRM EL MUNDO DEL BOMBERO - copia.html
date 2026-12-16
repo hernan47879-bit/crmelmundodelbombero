@@ -1636,6 +1636,7 @@
             #excelImportSection,
             #teamTasksSection,
             #teamChatSection,
+            #portalAutogestionSection,
             #costosFullscreenOverlay,
             #costosMinimizedDock,
             #productStockModal,
@@ -1728,6 +1729,10 @@
                             <a href="#costosSection" class="sidebar-link" data-section="costosSection">
                                 <span class="sidebar-icon">💰</span>
                                 <span>Costos y Precios</span>
+                            </a>
+                            <a href="#portalAutogestionSection" class="sidebar-link" data-section="portalAutogestionSection">
+                                <span class="sidebar-icon">🌐</span>
+                                <span>Portal Autogestión</span>
                             </a>
                         </div>
                     </div>
@@ -3970,6 +3975,137 @@
                         <input type="text" id="teamChatMessageInput" class="form-control" placeholder="Escribí un mensaje para el equipo..." autocomplete="off" style="flex: 1;">
                         <button type="submit" class="btn btn-primary" style="width: auto; padding: 10px 20px;">Enviar ➤</button>
                     </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           14. SECCIÓN: PORTAL DE AUTOGESTIÓN (CUARTELES, EMPRESAS Y ORGANISMOS)
+           ========================================== -->
+        <section id="portalAutogestionSection" class="card full-width-card app-section">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div>
+                    <h2 class="card-title">🌐 Portal de Autogestión — Cuarteles, Empresas y Organismos</h2>
+                    <p class="card-description">Generá enlaces directos para que cada cuartel o cliente consulte el estado de su pedido, solicite cotizaciones y actualice sus datos de envío.</p>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" id="portalCopyPublicLinkBtn" class="btn btn-primary" style="width: auto; padding: 9px 16px; font-size: 0.84rem;">
+                        🔗 Copiar Enlace General del Portal
+                    </button>
+                    <button type="button" id="portalPreviewModeBtn" class="btn btn-secondary" style="width: auto; padding: 9px 16px; font-size: 0.84rem;">
+                        👁️ Vista Previa Cliente
+                    </button>
+                </div>
+            </div>
+
+            <div id="portalAdminAlert" class="alert" role="alert" style="margin-bottom: 14px;"></div>
+
+            <!-- GENERADOR DE ENLACE PERSONALIZADO POR CLIENTE -->
+            <div style="background: #fff5f2; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 16px 18px; margin-bottom: 20px;">
+                <h3 style="font-size: 0.95rem; font-weight: 800; color: #111827; margin: 0 0 10px 0;">
+                    🔑 Generar Enlace Directo para un Cuartel / Cliente
+                </h3>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                    <select id="portalClientLinkSelect" class="form-control" style="flex: 1; min-width: 240px;">
+                        <option value="">-- Enlace General (sin cliente preseleccionado) --</option>
+                    </select>
+                    <input type="text" id="portalGeneratedUrlInput" class="form-control" readonly style="flex: 2; min-width: 260px; background: #ffffff; font-weight: 600; color: #d9411b;">
+                    <button type="button" id="portalCopySelectedUrlBtn" class="btn btn-primary" style="width: auto;">📋 Copiar</button>
+                    <a id="portalSendWhatsAppUrlBtn" href="#" target="_blank" class="btn btn-success" style="width: auto; text-decoration: none;">💬 Enviar por WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- PESTAÑAS INTERNAS DEL PORTAL -->
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px;">
+                <button type="button" id="portalTabInboxBtn" class="btn btn-primary" style="width: auto; padding: 8px 16px; font-size: 0.84rem;" onclick="window.switchPortalInternalTab('inbox')">
+                    📥 Solicitudes Recibidas (<span id="portalInboxCountBadge">0</span>)
+                </button>
+                <button type="button" id="portalTabSimulatorBtn" class="btn btn-secondary" style="width: auto; padding: 8px 16px; font-size: 0.84rem;" onclick="window.switchPortalInternalTab('portal')">
+                    🚒 Simulador / Formulario de Autogestión
+                </button>
+            </div>
+
+            <!-- VISTA 1: BANDEJA DE SOLICITUDES RECIBIDAS -->
+            <div id="portalInboxPane">
+                <div class="table-responsive">
+                    <table class="products-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Cuartel / Cliente</th>
+                                <th>Línea</th>
+                                <th>Detalle de Solicitud</th>
+                                <th>Estado</th>
+                                <th style="width: 190px; text-align: center;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="portalRequestsTableBody"></tbody>
+                    </table>
+                </div>
+                <div id="portalRequestsEmptyState" class="empty-state" style="padding: 24px; display: none;">
+                    <p class="empty-state-text">Aún no se recibieron solicitudes desde el Portal de Autogestión.</p>
+                </div>
+            </div>
+
+            <!-- VISTA 2: PORTAL DE AUTOGESTIÓN PARA CLIENTES -->
+            <div id="portalPublicFormPane" style="display: none;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+                    <!-- BLOQUE A: CONSULTAR ESTADO DE PEDIDO / PRESUPUESTO -->
+                    <div style="background: #f8fafc; border: 1px solid var(--border-color); border-radius: 14px; padding: 20px;">
+                        <h3 style="font-size: 1rem; font-weight: 800; color: #111827; margin: 0 0 6px 0;">📦 Consultar Estado de Pedido o Presupuesto</h3>
+                        <p style="font-size: 0.8rem; color: #64748b; margin: 0 0 12px 0;">Ingresá tu N.º de Pedido, N.º de Presupuesto o Teléfono para ver el estado en tiempo real.</p>
+                        <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                            <input type="text" id="portalTrackQueryInput" class="form-control" placeholder="Ej: 0001 o 1144556677">
+                            <button type="button" id="portalTrackSearchBtn" class="btn btn-primary" style="width: auto;">🔍 Consultar</button>
+                        </div>
+                        <div id="portalTrackResultBox" style="font-size: 0.84rem; color: #111827;"></div>
+                    </div>
+
+                    <!-- BLOQUE B: SOLICITAR COTIZACIÓN / PEDIDO -->
+                    <div style="background: #ffffff; border: 1.5px solid #fed7aa; border-radius: 14px; padding: 20px;">
+                        <h3 style="font-size: 1rem; font-weight: 800; color: #111827; margin: 0 0 6px 0;">🚒 Nueva Solicitud de Cotización / Pedido</h3>
+                        <p style="font-size: 0.8rem; color: #64748b; margin: 0 0 12px 0;">Completá los datos del cuartel o empresa y el equipamiento que necesitás cotizar.</p>
+                        <form id="portalRequestForm" novalidate>
+                            <div class="crm-form-grid">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="portalReqClientName" class="form-label">Cuartel / Empresa / Organismo *</label>
+                                    <input type="text" id="portalReqClientName" class="form-control" placeholder="Ej: Cuartel Bomberos Voluntarios..." required>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="portalReqContact" class="form-label">Responsable / Jefatura</label>
+                                    <input type="text" id="portalReqContact" class="form-control" placeholder="Nombre y apellido">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="portalReqPhone" class="form-label">Teléfono / WhatsApp *</label>
+                                    <input type="text" id="portalReqPhone" class="form-control" placeholder="Ej: 11 4455-6677" required>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="portalReqLine" class="form-label">Línea</label>
+                                    <select id="portalReqLine" class="form-control">
+                                        <option value="Bombero">🚒 Bombero</option>
+                                        <option value="Empresas">🏢 Empresas</option>
+                                        <option value="Org. Nacionales">🏛️ Org. Nacionales</option>
+                                        <option value="Org. Provinciales">📍 Org. Provinciales</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="portalReqLocality" class="form-label">Localidad / Provincia</label>
+                                    <input type="text" id="portalReqLocality" class="form-control" placeholder="Ej: Córdoba / CABA">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="portalReqShipping" class="form-label">Transporte Preferido (Opcional)</label>
+                                    <input type="text" id="portalReqShipping" class="form-control" placeholder="Ej: Via Cargo / Andreani / Retiro">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0; grid-column: 1 / -1;">
+                                    <label for="portalReqDetail" class="form-label">Equipamiento / Artículos y Cantidades *</label>
+                                    <textarea id="portalReqDetail" class="form-control" rows="3" placeholder="Ej: 10 Trajes estructurales certificables, 10 cascos F1, 10 pares de guantes ignífugos..." required></textarea>
+                                </div>
+                            </div>
+                            <div style="margin-top: 14px; display: flex; justify-content: flex-end;">
+                                <button type="submit" class="btn btn-primary" style="width: auto; padding: 10px 22px;">📤 Enviar Solicitud</button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
         </section>
@@ -10215,6 +10351,9 @@
                 if (targetId === 'teamChatSection' && typeof window.renderTeamChat === 'function') {
                     window.renderTeamChat();
                 }
+                if (targetId === 'portalAutogestionSection' && typeof window.renderPortalAutogestion === 'function') {
+                    window.renderPortalAutogestion();
+                }
                 if (targetId === 'usersSection' && typeof renderUsersSection === 'function') {
                     renderUsersSection();
                 }
@@ -14013,6 +14152,321 @@
 
             renderNotificationCenter();
 
+            // ==========================================
+            // 13. PORTAL DE AUTOGESTIÓN (CUARTELES / EMPRESAS / ORGANISMOS)
+            // ==========================================
+            const PORTAL_REQUESTS_KEY = 'elmundodelbombero_portal_requests';
+            const portalClientLinkSelect = document.getElementById('portalClientLinkSelect');
+            const portalGeneratedUrlInput = document.getElementById('portalGeneratedUrlInput');
+            const portalCopySelectedUrlBtn = document.getElementById('portalCopySelectedUrlBtn');
+            const portalSendWhatsAppUrlBtn = document.getElementById('portalSendWhatsAppUrlBtn');
+            const portalCopyPublicLinkBtn = document.getElementById('portalCopyPublicLinkBtn');
+            const portalPreviewModeBtn = document.getElementById('portalPreviewModeBtn');
+            const portalAdminAlert = document.getElementById('portalAdminAlert');
+            const portalRequestsTableBody = document.getElementById('portalRequestsTableBody');
+            const portalRequestsEmptyState = document.getElementById('portalRequestsEmptyState');
+            const portalInboxCountBadge = document.getElementById('portalInboxCountBadge');
+            const portalTrackQueryInput = document.getElementById('portalTrackQueryInput');
+            const portalTrackSearchBtn = document.getElementById('portalTrackSearchBtn');
+            const portalTrackResultBox = document.getElementById('portalTrackResultBox');
+            const portalRequestForm = document.getElementById('portalRequestForm');
+
+            function getPortalRequests() {
+                try {
+                    const raw = localStorage.getItem(PORTAL_REQUESTS_KEY);
+                    return raw ? JSON.parse(raw) : [];
+                } catch (e) { return []; }
+            }
+
+            function savePortalRequests(list) {
+                try { localStorage.setItem(PORTAL_REQUESTS_KEY, JSON.stringify(list)); } catch (e) {}
+                pushStateToServerDatabase({ [PORTAL_REQUESTS_KEY]: list });
+            }
+
+            function showPortalAlert(msg, type = 'success') {
+                if (!portalAdminAlert) return;
+                portalAdminAlert.textContent = msg;
+                portalAdminAlert.className = `alert alert-${type} visible`;
+                setTimeout(() => { portalAdminAlert.className = 'alert'; }, 4000);
+            }
+
+            function buildPortalShareUrl(clientId) {
+                const base = window.location.origin && window.location.origin !== 'null'
+                    ? `${window.location.origin}${window.location.pathname}`
+                    : window.location.href.split('?')[0];
+                return clientId ? `${base}?portal=1&cliente=${encodeURIComponent(clientId)}` : `${base}?portal=1`;
+            }
+
+            function updatePortalLinkGenerator() {
+                if (!portalClientLinkSelect || !portalGeneratedUrlInput) return;
+                const cid = portalClientLinkSelect.value;
+                const url = buildPortalShareUrl(cid);
+                portalGeneratedUrlInput.value = url;
+                if (portalSendWhatsAppUrlBtn) {
+                    const msg = encodeURIComponent(`Hola! Te compartimos el acceso a nuestro Portal de Autogestión de elmundodelbombero para consultar pedidos o solicitar cotizaciones:\n${url}`);
+                    portalSendWhatsAppUrlBtn.href = `https://wa.me/?text=${msg}`;
+                }
+            }
+
+            window.switchPortalInternalTab = function(tab) {
+                const inboxPane = document.getElementById('portalInboxPane');
+                const formPane = document.getElementById('portalPublicFormPane');
+                const tabInboxBtn = document.getElementById('portalTabInboxBtn');
+                const tabSimBtn = document.getElementById('portalTabSimulatorBtn');
+                if (tab === 'portal') {
+                    if (inboxPane) inboxPane.style.display = 'none';
+                    if (formPane) formPane.style.display = 'block';
+                    if (tabInboxBtn) tabInboxBtn.className = 'btn btn-secondary';
+                    if (tabSimBtn) tabSimBtn.className = 'btn btn-primary';
+                } else {
+                    if (inboxPane) inboxPane.style.display = 'block';
+                    if (formPane) formPane.style.display = 'none';
+                    if (tabInboxBtn) tabInboxBtn.className = 'btn btn-primary';
+                    if (tabSimBtn) tabSimBtn.className = 'btn btn-secondary';
+                }
+            };
+
+            window.renderPortalAutogestion = function() {
+                const leads = getLeads();
+                if (portalClientLinkSelect) {
+                    const prev = portalClientLinkSelect.value;
+                    portalClientLinkSelect.innerHTML = '<option value="">-- Enlace General (sin cliente preseleccionado) --</option>' +
+                        leads.map(l => `<option value="${escapeHTML(l.id)}">${escapeHTML(l.clientName)} (${escapeHTML(l.phone || 'S/T')})</option>`).join('');
+                    portalClientLinkSelect.value = Array.from(portalClientLinkSelect.options).some(o => o.value === prev) ? prev : '';
+                }
+                updatePortalLinkGenerator();
+
+                const reqs = getPortalRequests();
+                if (portalInboxCountBadge) portalInboxCountBadge.textContent = reqs.length;
+                if (!portalRequestsTableBody) return;
+                portalRequestsTableBody.innerHTML = '';
+
+                if (reqs.length === 0) {
+                    if (portalRequestsEmptyState) portalRequestsEmptyState.style.display = 'block';
+                    return;
+                }
+                if (portalRequestsEmptyState) portalRequestsEmptyState.style.display = 'none';
+
+                reqs.forEach(r => {
+                    const statusStyle = r.status === 'Cotizado'
+                        ? 'background:#dcfce7; color:#166534;'
+                        : 'background:#ffedd5; color:#c2410c;';
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${escapeHTML(r.date || '')}</td>
+                        <td>
+                            <strong>${escapeHTML(r.clientName)}</strong>
+                            <div style="font-size:0.76rem; color:#64748b;">👤 ${escapeHTML(r.contact || 'S/D')} · 📱 ${escapeHTML(r.phone || '')}</div>
+                        </td>
+                        <td><span class="badge-category">${escapeHTML(r.line || 'Bombero')}</span></td>
+                        <td style="white-space:normal; word-break:break-word;">${escapeHTML(r.detail || '')}${r.shipping ? `<div style="font-size:0.74rem; color:#d9411b; margin-top:2px;">🚚 ${escapeHTML(r.shipping)}</div>` : ''}</td>
+                        <td><span class="badge-stage" style="${statusStyle}">${escapeHTML(r.status || 'Pendiente')}</span></td>
+                        <td style="text-align:center;">
+                            <div style="display:flex; gap:6px; justify-content:center;">
+                                <button type="button" class="btn-edit" onclick="window.convertPortalReqToBudget('${r.id}')" title="Pasar a Presupuesto">📄 Cotizar</button>
+                                <button type="button" class="btn-delete" onclick="window.deletePortalReq('${r.id}')" title="Eliminar">✕</button>
+                            </div>
+                        </td>
+                    `;
+                    portalRequestsTableBody.appendChild(tr);
+                });
+            };
+
+            window.convertPortalReqToBudget = function(reqId) {
+                const reqs = getPortalRequests();
+                const idx = reqs.findIndex(r => r.id === reqId);
+                if (idx === -1) return;
+                const req = reqs[idx];
+                reqs[idx].status = 'Cotizado';
+                savePortalRequests(reqs);
+
+                switchSection('budgetSection');
+                if (bClientNameInput) bClientNameInput.value = req.clientName || '';
+                if (bContactInput) bContactInput.value = req.contact || '';
+                if (bWhatsAppInput) bWhatsAppInput.value = req.phone || '';
+                if (bLocalityInput) bLocalityInput.value = req.locality || '';
+                if (bLineInput) bLineInput.value = (req.line || 'BOMBERO').toUpperCase();
+                if (bItemDescriptionInput) bItemDescriptionInput.value = req.detail || '';
+                updateBudgetView();
+                showBudgetAlert(`🌐 Solicitud de "${req.clientName}" cargada en el Cotizador.`, 'success');
+            };
+
+            window.deletePortalReq = function(reqId) {
+                const reqs = getPortalRequests().filter(r => r.id !== reqId);
+                savePortalRequests(reqs);
+                window.renderPortalAutogestion();
+            };
+
+            if (portalClientLinkSelect) portalClientLinkSelect.addEventListener('change', updatePortalLinkGenerator);
+
+            function copyPortalUrl(url) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url).then(() => showPortalAlert('✅ Enlace del Portal copiado al portapapeles.', 'success'));
+                } else {
+                    if (portalGeneratedUrlInput) {
+                        portalGeneratedUrlInput.select();
+                        document.execCommand('copy');
+                        showPortalAlert('✅ Enlace del Portal copiado.', 'success');
+                    }
+                }
+            }
+
+            if (portalCopySelectedUrlBtn) {
+                portalCopySelectedUrlBtn.addEventListener('click', () => copyPortalUrl(portalGeneratedUrlInput ? portalGeneratedUrlInput.value : buildPortalShareUrl('')));
+            }
+            if (portalCopyPublicLinkBtn) {
+                portalCopyPublicLinkBtn.addEventListener('click', () => copyPortalUrl(buildPortalShareUrl('')));
+            }
+            if (portalPreviewModeBtn) {
+                portalPreviewModeBtn.addEventListener('click', () => window.switchPortalInternalTab('portal'));
+            }
+
+            if (portalTrackSearchBtn && portalTrackQueryInput && portalTrackResultBox) {
+                portalTrackSearchBtn.addEventListener('click', () => {
+                    const q = portalTrackQueryInput.value.trim().toLowerCase();
+                    if (!q) {
+                        portalTrackResultBox.innerHTML = '<div style="color:#b91c1c;">Ingresá un número de pedido, presupuesto o teléfono.</div>';
+                        return;
+                    }
+                    const orders = getOrdersControl();
+                    const budgets = getPresupuestos();
+                    const matchedOrders = orders.filter(o =>
+                        String(o.orderNumber || '').toLowerCase().includes(q) ||
+                        String(o.clientName || '').toLowerCase().includes(q) ||
+                        String(o.phone || '').replace(/\D/g, '').includes(q.replace(/\D/g, ''))
+                    );
+                    const matchedBudgets = budgets.filter(b =>
+                        String(b.numeroPresupuesto || '').toLowerCase().includes(q) ||
+                        String((b.cliente && b.cliente.nombre) || '').toLowerCase().includes(q)
+                    );
+
+                    if (matchedOrders.length === 0 && matchedBudgets.length === 0) {
+                        portalTrackResultBox.innerHTML = '<div style="padding:10px; background:#fff; border:1px solid #e2e8f0; border-radius:8px; color:#64748b;">No se encontraron pedidos ni presupuestos con ese criterio.</div>';
+                        return;
+                    }
+
+                    let html = '';
+                    matchedOrders.slice(0, 5).forEach(o => {
+                        html += `
+                            <div style="padding:10px; background:#ffffff; border:1px solid #fed7aa; border-radius:8px; margin-bottom:8px;">
+                                <strong>📦 Pedido #${escapeHTML(o.orderNumber || 'S/N')}</strong> — ${escapeHTML(o.clientName || '')}<br>
+                                <span>Estado: <strong>${escapeHTML(o.status || 'En Producción')}</strong> · Entrega est.: <strong>${escapeHTML(o.deliveryDate || 'A confirmar')}</strong></span>
+                            </div>
+                        `;
+                    });
+                    matchedBudgets.slice(0, 5).forEach(b => {
+                        html += `
+                            <div style="padding:10px; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:8px;">
+                                <strong>📄 Presupuesto N.º ${escapeHTML(b.numeroPresupuesto || 'S/N')}</strong> — ${escapeHTML((b.cliente && b.cliente.nombre) || '')}<br>
+                                <span>Total: <strong>${formatCurrency((b.financiero && b.financiero.total) || 0)}</strong></span>
+                            </div>
+                        `;
+                    });
+                    portalTrackResultBox.innerHTML = html;
+                });
+            }
+
+            if (portalRequestForm) {
+                portalRequestForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const clientName = document.getElementById('portalReqClientName').value.trim();
+                    const contact = document.getElementById('portalReqContact').value.trim();
+                    const phone = document.getElementById('portalReqPhone').value.trim();
+                    const line = document.getElementById('portalReqLine').value || 'Bombero';
+                    const locality = document.getElementById('portalReqLocality').value.trim();
+                    const shipping = document.getElementById('portalReqShipping').value.trim();
+                    const detail = document.getElementById('portalReqDetail').value.trim();
+
+                    if (!clientName || !phone || !detail) {
+                        alert('Completá el nombre del Cuartel/Empresa, Teléfono y el detalle del equipamiento.');
+                        return;
+                    }
+
+                    const nowIso = new Date().toISOString();
+                    const reqs = getPortalRequests();
+                    reqs.unshift({
+                        id: 'preq_' + Date.now(),
+                        date: nowIso.split('T')[0],
+                        clientName,
+                        contact,
+                        phone,
+                        line,
+                        locality,
+                        shipping,
+                        detail,
+                        status: 'Pendiente',
+                        createdAt: nowIso
+                    });
+                    savePortalRequests(reqs);
+
+                    // Registrar también en CRM si no existe
+                    const leads = getLeads();
+                    const exists = leads.some(l => (l.clientName || '').toLowerCase() === clientName.toLowerCase());
+                    if (!exists) {
+                        leads.unshift({
+                            id: 'lead_portal_' + Date.now(),
+                            clientName,
+                            contactPerson: contact,
+                            phone,
+                            locality,
+                            category: line,
+                            stage: 'En Tratativa',
+                            notes: `[Portal Autogestión] ${detail}`,
+                            tratativas: [{
+                                id: 'trat_portal_' + Date.now(),
+                                fecha: nowIso.split('T')[0] + ' ' + new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }),
+                                tipo: '🌐 Solicitud Portal Autogestión',
+                                etapa: 'Contacto Inicial',
+                                detalle: detail
+                            }],
+                            createdAt: nowIso,
+                            updatedAt: nowIso
+                        });
+                        saveLeads(leads);
+                        renderClientsDatabase();
+                        renderCRM();
+                    }
+
+                    pushActivityEvent('🌐 Nueva Solicitud Portal', `${clientName} solicitó cotización (${line})`);
+                    portalRequestForm.reset();
+                    window.renderPortalAutogestion();
+                    showPortalAlert('✅ ¡Solicitud enviada! El equipo de elmundodelbombero recibió tu pedido.', 'success');
+                    showSaveNotification('🌐 Solicitud Recibida', `${clientName} envió una solicitud desde el Portal.`, 'success');
+                });
+            }
+
+            // Modo cliente standalone cuando se abre con ?portal=1
+            (function checkStandalonePortalMode() {
+                try {
+                    const params = new URLSearchParams(window.location.search);
+                    if (params.get('portal') === '1') {
+                        const sidebarEl = document.getElementById('mainSidebar');
+                        const topBarEl = document.getElementById('topUtilitiesBar');
+                        const loginEl = document.getElementById('authLoginOverlay');
+                        if (sidebarEl) sidebarEl.style.display = 'none';
+                        if (topBarEl) topBarEl.style.display = 'none';
+                        if (loginEl) loginEl.style.display = 'none';
+                        switchSection('portalAutogestionSection');
+                        window.switchPortalInternalTab('portal');
+
+                        const cid = params.get('cliente');
+                        if (cid) {
+                            const matchLead = getLeads().find(l => String(l.id) === String(cid));
+                            if (matchLead) {
+                                const nEl = document.getElementById('portalReqClientName');
+                                const cEl = document.getElementById('portalReqContact');
+                                const pEl = document.getElementById('portalReqPhone');
+                                const lEl = document.getElementById('portalReqLocality');
+                                if (nEl) nEl.value = matchLead.clientName || '';
+                                if (cEl) cEl.value = matchLead.contactPerson || '';
+                                if (pEl) pEl.value = matchLead.phone || '';
+                                if (lEl) lEl.value = matchLead.locality || '';
+                            }
+                        }
+                    }
+                } catch (e) {}
+            })();
+
             // CARGA INICIAL COMPLETA DE TODAS LAS SECCIONES Y PANTALLA PRINCIPAL EN AGENDA
             checkAndSeedSampleData();
             resetBudgetForm();
@@ -14033,18 +14487,21 @@
             updateLocalStorageStatusUI();
 
             // RESTAURAR SECCIÓN Y SESIÓN ACTIVA (SI SE ACTUALIZA CON F5 NO SE CIERRA LA SESIÓN)
-            let initialSection = 'agendaSection';
-            try {
-                const savedSection = sessionStorage.getItem(SESSION_SECTION_STORAGE_KEY);
-                if (savedSection && document.getElementById(savedSection)) {
-                    initialSection = savedSection;
+            const isStandalonePortal = new URLSearchParams(window.location.search).get('portal') === '1';
+            if (!isStandalonePortal) {
+                let initialSection = 'agendaSection';
+                try {
+                    const savedSection = sessionStorage.getItem(SESSION_SECTION_STORAGE_KEY);
+                    if (savedSection && document.getElementById(savedSection)) {
+                        initialSection = savedSection;
+                    }
+                } catch (e) {}
+
+                switchSection(initialSection);
+
+                if (!restoreActiveSessionOnLoad()) {
+                    openLoginScreenOnStart();
                 }
-            } catch (e) {}
-
-            switchSection(initialSection);
-
-            if (!restoreActiveSessionOnLoad()) {
-                openLoginScreenOnStart();
             }
 
             syncStateWithServerOnStartup();
